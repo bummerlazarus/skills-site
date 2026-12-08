@@ -1,0 +1,8 @@
+.git/
+.worktrees/
+.DS_Store
+*.tsbuildinfo
+AGENTS.md
+CLAUDE.md
+scripts/
+tests/
