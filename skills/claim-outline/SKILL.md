@@ -15,7 +15,7 @@ Works in Claude Web, Claude Desktop, and Claude Code with zero setup and zero in
 ### 1. Minto SCQA opening frame
 
 Adapted from Barbara Minto's Pyramid Principle, SCQA keeps an introduction from wandering through three pages of background before reaching the point:
-- Situation: The familiar reality or shared starting ground your reader already recognizes.
+- Situation: The familiar reality or shared starting ground your reader already recognizes without debate (keep this context in the opening and never repeat it inside body sections).
 - Complication: The specific tension, confusion, or practical failure that disrupts that starting ground.
 - Question: The honest question raised by that complication.
 - Answer: Your governing thesis stated in one or two plain sentences.
@@ -107,4 +107,4 @@ Evidence gaps to fill before drafting:
 
 ## Handoff
 
-Ask the writer whether the governing Answer matches what they truly want to stand behind, and invite them to fill any `[EVIDENCE GAP]` slots before drafting full prose.
+Ask the writer whether the governing Answer matches what they truly want to stand behind, and invite them to fill any `[EVIDENCE GAP]` slots before drafting full prose. If the governing claim still sounds obvious, run `/thats-interesting` first; if the piece expands into a multi-section proposal, book chapter blueprint, or ministry strategy memo requiring deep MECE trees, continue with `/pyramid-principle`.

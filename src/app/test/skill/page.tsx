@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { ComparisonShowcase } from "@/components/ComparisonShowcase";
 import { CopyCommandBar, CopyPageButton } from "@/components/CopyCommandBar";
@@ -15,6 +16,8 @@ import {
 } from "@/data/skills";
 import { getSkillInstallPrompt } from "@/lib/installPrompts";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Skill Layout Test | Catholic Creator Skills",
   description:
@@ -22,6 +25,12 @@ export const metadata: Metadata = {
 };
 
 export default function SkillLayoutTestPage() {
+  if (
+    process.env.NODE_ENV !== "development" &&
+    process.env.ENABLE_TEST_ROUTES !== "1"
+  ) {
+    notFound();
+  }
   const skill = SKILLS[0]!;
   const claudeInstallPrompt = getSkillInstallPrompt(skill.slug);
   const pairedSkills = getPairedSkills(skill);

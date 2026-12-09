@@ -1,6 +1,7 @@
 import { CornerDownLeft, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { ComparisonShowcase } from "@/components/ComparisonShowcase";
 import { CopyCommandBar, CopyPageButton } from "@/components/CopyCommandBar";
@@ -14,9 +15,12 @@ import { WorkflowCard } from "@/components/WorkflowCard";
 import {
   GLOBAL_INSTALL_COMMAND,
   SKILLS,
+  SKILL_CATEGORIES,
   SKILL_WORKFLOWS,
 } from "@/data/skills";
 import { getCatalogInstallPrompt } from "@/lib/installPrompts";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Component & Layout Test Bench | Catholic Creator Skills",
@@ -94,6 +98,12 @@ const SECTION_LINKS = [
 ];
 
 export default function TestPage() {
+  if (
+    process.env.NODE_ENV !== "development" &&
+    process.env.ENABLE_TEST_ROUTES !== "1"
+  ) {
+    notFound();
+  }
   const sampleSkill = SKILLS[3] ?? SKILLS[0]!;
   const compactSampleSkill = SKILLS[0]!;
   const catalogInstallPrompt = getCatalogInstallPrompt();
@@ -377,7 +387,7 @@ export default function TestPage() {
                 Subheading H2 · 22px / 33px · font-[575] · tracking-tight
               </p>
               <p className="mt-1 text-[22px] leading-[33px] font-[575] tracking-tight text-foreground-100">
-                Available skills 10
+                Available skills {SKILLS.length}
               </p>
             </div>
 
@@ -550,7 +560,7 @@ export default function TestPage() {
             id="cards-heading"
             className="mt-1 text-[22px] leading-[33px] font-[575] tracking-tight text-foreground-100"
           >
-            Cards, Dark Recessed Bezels &amp; All 10 Skill Glyphs
+            Cards, Dark Recessed Bezels &amp; All {SKILLS.length} Skill Glyphs
           </h2>
 
           <div className="mt-6 space-y-8">
@@ -581,7 +591,7 @@ export default function TestPage() {
 
             <div>
               <p className="mb-3 font-mono text-xs text-foreground-400">
-                All 10 Glowing Cyan Glyphs Inside Recessed Dark Bezels
+                All {SKILLS.length} Glowing Cyan Glyphs Inside Recessed Dark Bezels
               </p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                 {SKILLS.map((skill) => (
@@ -635,19 +645,19 @@ export default function TestPage() {
                 <div className="mt-4 flex gap-10">
                   <div>
                     <p className="text-[28px] font-[575] tracking-tight tabular-nums text-foreground-100">
-                      10
+                      {SKILLS.length}
                     </p>
                     <p className="text-xs text-foreground-400">Active skills</p>
                   </div>
                   <div>
                     <p className="text-[28px] font-[575] tracking-tight tabular-nums text-foreground-100">
-                      03
+                      {String(SKILL_CATEGORIES.length).padStart(2, "0")}
                     </p>
                     <p className="text-xs text-foreground-400">Stages</p>
                   </div>
                   <div>
                     <p className="text-[28px] font-[575] tracking-tight tabular-nums text-foreground-100">
-                      02
+                      {String(SKILL_WORKFLOWS.length).padStart(2, "0")}
                     </p>
                     <p className="text-xs text-foreground-400">Workflows</p>
                   </div>

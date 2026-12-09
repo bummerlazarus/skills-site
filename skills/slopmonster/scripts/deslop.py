@@ -18,8 +18,12 @@ Scoring is out of 5. Below 5 exits non-zero. That is deliberate — "mostly clea
 copy is how a page ends up sounding like every other AI page on the internet.
 """
 import html as _html   # aliased: `visible_text` takes a parameter named `html`
+import os
 import re
+import stat
 import sys
+
+MAX_FILE_BYTES = 5 * 1024 * 1024
 
 # ── the catalogue ────────────────────────────────────────────────────────────
 # Grouped by why they are a tell, because the fix differs per group.
@@ -164,13 +168,11 @@ COMPOUND = re.compile(r'\b[a-z]{2,}-[a-z]{2,}(?:-[a-z]{2,})*\b', re.I)
 COMPOUND_FLOOR = 4
 
 PROOF = re.compile(
-    # Digits, thousands separators and a decimal point, but never a trailing
-    # full stop. Absorbing it let "Don't Make Me Think, 2000. The reader…" read
-    # as a proof claim, because the year swallowed the sentence break and then
-    # reached across it for a noun. A number and its noun live in one sentence.
-    r"([\d][\d,]*(?:\.\d+)?)\s*\+?\s*"
-    r"((?:happy|early|active|satisfied|verified|trusted|delighted)\s+)?"
-    r"(?:\w+\s+){0,1}"
+    # Left-anchored against digits/decimals and requiring at least '+' or space
+    # before following words, avoiding O(N^3) backtracking on long digit runs.
+    r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?:[ \t]*\+[ \t]*|[ \t]+)"
+    r"((?:happy|early|active|satisfied|verified|trusted|delighted)[ \t]+)?"
+    r"(?:[A-Za-z][A-Za-z0-9_'-]*[ \t]+)?"
     r"(users?|customers?|learners?|students?|teams?|members?|companies|businesses"
     r"|homeowners?|subscribers?|clients?|patients?|readers?|sites?|projects?)"
     # Closed with a word boundary, like `_root_pattern`. Without it `sites?`
@@ -243,13 +245,115 @@ def is_title_case(heading):
     return cap_func >= 1 and low_func == 0 and cap_major >= 1
 
 
+def _strip_frontmatter(md):
+    """Remove leading YAML frontmatter in O(N) without regex backtracking."""
+    if not md.startswith('---\n'):
+        return md
+    end = md.find('\n---\n', 4)
+    if end != -1:
+        return ' ' + md[end + 5:]
+    if md.endswith('\n---'):
+        return ' '
+    return md
+
+
+def _strip_delimited(text, open_tok, close_tok, repl=' '):
+    """Strip balanced open/close markers linearly in O(N) time."""
+    if open_tok not in text:
+        return text
+    out = []
+    pos = 0
+    n = len(text)
+    open_len = len(open_tok)
+    close_len = len(close_tok)
+    while pos < n:
+        start = text.find(open_tok, pos)
+        if start < 0:
+            out.append(text[pos:])
+            break
+        end = text.find(close_tok, start + open_len)
+        if end < 0:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:start])
+        out.append(repl)
+        pos = end + close_len
+    return ''.join(out)
+
+
+_HTML_TAG_TOKEN_RE = re.compile(
+    r'<(/?)(script|style)(?=[\s/>]|$)',
+    re.IGNORECASE | re.ASCII,
+)
+
+
+def _strip_html_tag_blocks(html):
+    """Strip <script>...</script> and <style>...</style> blocks in O(N) over original offsets."""
+    matches = list(_HTML_TAG_TOKEN_RE.finditer(html))
+    if not matches:
+        return html
+    n = len(html)
+    last_close = {'script': -1, 'style': -1}
+    valid_close = [False] * len(matches)
+    for idx, m in enumerate(matches):
+        if m.group(1) == '/':
+            after = m.end()
+            while after < n and html[after] in ' \t\r\n':
+                after += 1
+            if after < n and html[after] == '>':
+                valid_close[idx] = True
+                last_close[m.group(2).lower()] = idx
+
+    out = []
+    pos = 0
+    i = 0
+    num_matches = len(matches)
+    while i < num_matches:
+        m = matches[i]
+        if m.start() < pos or m.group(1) == '/':
+            i += 1
+            continue
+        tag = m.group(2).lower()
+        if i >= last_close[tag]:
+            i += 1
+            continue
+        open_gt = html.find('>', m.end())
+        if open_gt < 0:
+            break
+        if open_gt >= matches[last_close[tag]].start():
+            last_close[tag] = -1
+            i += 1
+            continue
+        j = i + 1
+        close_end = -1
+        while j <= last_close[tag]:
+            mj = matches[j]
+            if valid_close[j] and mj.start() > open_gt and mj.group(2).lower() == tag:
+                after = mj.end()
+                while after < n and html[after] in ' \t\r\n':
+                    after += 1
+                close_end = after + 1
+                break
+            j += 1
+        if close_end < 0:
+            last_close[tag] = -1
+            i += 1
+            continue
+        out.append(html[pos:m.start()])
+        out.append(' ')
+        pos = close_end
+        i = j + 1
+    out.append(html[pos:])
+    return ''.join(out)
+
+
 def _heading_text(h):
     """A markdown heading as the reader sees it: specimens out, link text kept."""
     dest = r'\((?:[^()]|\([^()]*\))*\)'                   # (url), one level of nested parens
     h = re.sub(r'!\[[^\]]*\](?:' + dest + r'|\[[^\]]*\])', ' ', h)   # image: alt text is metadata
     h = re.sub(r'\[([^\]]*)\](?:' + dest + r'|\[[^\]]*\])', r'\1', h)  # link: text stays, URL or ref goes
     h = re.sub(r'`[^`]*`', ' ', h)                        # code span: a specimen, not copy
-    h = re.sub(r'~~.*?~~', ' ', h)                        # struck: shown as wrong on purpose
+    h = _strip_delimited(h, '~~', '~~', ' ')              # struck: shown as wrong on purpose
     h = re.sub(r'<[^>]+>', ' ', h)
     return normalise(re.sub(r'[*_]', '', _html.unescape(h)))
 
@@ -258,9 +362,9 @@ def md_headings(md):
     """Markdown headings, ATX (`## Title`) and setext (a line over `===` or `---`),
     with frontmatter, comments, and fenced blocks skipped first, the same exclusions
     `markdown_prose` applies, so a heading quoted inside a fence is not scored."""
-    md = re.sub(r'\A---\n.*?\n---\n', ' ', md, flags=re.S)
-    md = re.sub(r'<!--.*?-->', ' ', md, flags=re.S)
-    md = re.sub(r'```.*?```', ' ', md, flags=re.S)
+    md = _strip_frontmatter(md)
+    md = _strip_delimited(md, '<!--', '-->', ' ')
+    md = _strip_delimited(md, '```', '```', ' ')
     found = re.findall(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$', md, flags=re.M)
     # Setext: the text line may not be a list item, quote, table row, or ATX heading.
     found += re.findall(r'^(?![\s#>|*+-]|\d+[.)])([^\n]+)\n(?:=+|-+)[ \t]*$', md, flags=re.M)
@@ -270,8 +374,8 @@ def md_headings(md):
 def html_headings(html):
     """The text of every <h1> to <h6> a visitor can see: script, style, and comments
     are dropped first, the same way `visible_text` drops them."""
-    html = re.sub(r'<(script|style)\b.*?</\1>', ' ', html, flags=re.S | re.I)
-    html = re.sub(r'<!--.*?-->', ' ', html, flags=re.S)
+    html = _strip_html_tag_blocks(html)
+    html = _strip_delimited(html, '<!--', '-->', ' ')
     found = re.findall(r'<h[1-6]\b[^>]*>(.*?)</h[1-6]\s*>', html, flags=re.S | re.I)
     return [normalise(_html.unescape(re.sub(r'<[^>]+>', ' ', h))) for h in found]
 
@@ -293,8 +397,8 @@ def normalise(t):
 
 def visible_text(html):
     """What a visitor actually reads. Script/style stripped, tags removed."""
-    t = re.sub(r'<(script|style)\b.*?</\1>', ' ', html, flags=re.S | re.I)
-    t = re.sub(r'<!--.*?-->', ' ', t, flags=re.S)
+    t = _strip_html_tag_blocks(html)
+    t = _strip_delimited(t, '<!--', '-->', ' ')
     t = re.sub(r'<[^>]+>', ' ', t)
     # Decode every entity, not a hand-written six. Numeric entities used to leak
     # through as literal text: each `&#x27;` donated a phantom semicolon to the
@@ -305,21 +409,19 @@ def visible_text(html):
 
 
 def read_utf8(path):
-    """Read a file as UTF-8, whatever the machine's locale says.
-
-    open() with no encoding= uses the locale's, which is cp1252 on a stock
-    Windows install. A UTF-8 page then decodes its em-dashes and curly
-    apostrophes into mojibake, .replace('\u2019', "'") never fires, and
-    window.count('\u2014') counts zero. The punctuation and construction rules
-    go silently blind: the same copy scores 4/5 through --text and 5/5 CLEAN
-    from a file path, and the file path is what CI wires in.
-
-    A gate that passes because it cannot read is worse than no gate at all.
-    Reported in upstream issue #3, on Windows.
-    """
+    """Read a regular UTF-8 file cleanly with fd-level stat and bounded read."""
     # Local: strict. `errors='replace'` turned a mis-encoded em dash into U+FFFD
     # and scored it CLEAN. An unreadable file is a gate error, not a pass.
-    return open(path, encoding='utf-8').read()
+    with open(path, 'rb') as fh:
+        st = os.fstat(fh.fileno())
+        if not stat.S_ISREG(st.st_mode):
+            raise ValueError(f'not a regular file: {path}')
+        if st.st_size > MAX_FILE_BYTES:
+            raise ValueError(f'file exceeds {MAX_FILE_BYTES} bytes limit: {path}')
+        raw = fh.read(MAX_FILE_BYTES + 1)
+    if len(raw) > MAX_FILE_BYTES:
+        raise ValueError(f'file exceeds {MAX_FILE_BYTES} bytes limit: {path}')
+    return raw.decode('utf-8').replace('\r\n', '\n').replace('\r', '\n')
 
 
 def markdown_prose(md):
@@ -340,10 +442,10 @@ def markdown_prose(md):
     """
     # Local: frontmatter and HTML comments are never read, and entities are.
     # Without this, `&mdash;` slipped past the em-dash ban and YAML keys were scored.
-    md = re.sub(r'\A---\n.*?\n---\n', ' ', md, flags=re.S)
-    md = re.sub(r'<!--.*?-->', ' ', md, flags=re.S)
+    md = _strip_frontmatter(md)
+    md = _strip_delimited(md, '<!--', '-->', ' ')
     md = _html.unescape(md)
-    md = re.sub(r'```.*?```', ' ', md, flags=re.S)
+    md = _strip_delimited(md, '```', '```', ' ')
     md = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' . ', md)
     md = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', md)
     # Stand-ins, not deletions. Removing `[needs number]` outright welds
@@ -351,7 +453,7 @@ def markdown_prose(md):
     # a linter that invents a hit is worse than one that misses. Two letters
     # keep the clause intact without ever matching a rule itself.
     md = re.sub(r'`[^`]*`', ' it ', md)
-    md = re.sub(r'~~.*?~~', ' it ', md, flags=re.S)
+    md = _strip_delimited(md, '~~', '~~', ' it ')
     # Headings, table cells and rows are separate copy, not one long sentence.
     # Joined, two em-dashes from two table rows read as one machine cadence.
     md = re.sub(r'^\s{0,3}#{1,6}\s*(.*)$', r' . \1 . ', md, flags=re.M)
@@ -517,6 +619,17 @@ if __name__ == '__main__':
     as_md = '--markdown' in args
     args = [a for a in args if a != '--markdown']
 
+    view_id = None
+    if '--view' in args:
+        vidx = args.index('--view')
+        if vidx + 1 >= len(args):
+            fail('deslop: --view requires an element id')
+        view_id = args[vidx + 1]
+        args = args[:vidx] + args[vidx + 2:]
+
+    if not args:
+        fail(__doc__)
+
     headings = ()
     if args[0] == '--text':
         text = ' '.join(args[1:])
@@ -526,21 +639,20 @@ if __name__ == '__main__':
     elif args[0].endswith('.md') or as_md:
         try:
             raw = read_utf8(args[0])
-        except (FileNotFoundError, IsADirectoryError, PermissionError, UnicodeDecodeError) as e:
+        except (FileNotFoundError, IsADirectoryError, PermissionError, UnicodeDecodeError, ValueError, OSError) as e:
             fail(f'deslop: cannot read {args[0]}: {getattr(e, "strerror", None) or e}')
         headings = md_headings(raw)
         text = markdown_prose(raw)
     else:
         try:
             html = read_utf8(args[0])
-        except (FileNotFoundError, IsADirectoryError, PermissionError, UnicodeDecodeError) as e:
+        except (FileNotFoundError, IsADirectoryError, PermissionError, UnicodeDecodeError, ValueError, OSError) as e:
             fail(f'deslop: cannot read {args[0]}: {getattr(e, "strerror", None) or e}')
-        if '--view' in args:
+        if view_id is not None:
             # score one element only: slice from its id= to the next id="view-…"
-            vid = args[args.index('--view') + 1]
-            idpos = html.find(f'id="{vid}"')
+            idpos = html.find(f'id="{view_id}"')
             if idpos < 0:
-                fail(f'no element with id "{vid}"')
+                fail(f'no element with id "{view_id}"')
             # Back up to the element's own `<`, so a selected <h2 id="view-…"> keeps
             # its heading tag and the slice never starts or ends mid-tag.
             start = max(0, html.rfind('<', 0, idpos))

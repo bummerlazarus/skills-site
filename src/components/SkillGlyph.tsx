@@ -418,5 +418,80 @@ export function SkillGlyph({
           />
         </svg>
       );
+
+    case "thats-interesting":
+      return (
+        <svg {...sharedProps}>
+          <circle cx="16" cy="16" r="9.4" opacity={0.34} />
+          <path d="M16 5.8V26.2" opacity={0.45} strokeDasharray="1.8 2.2" />
+          <g className={`${motionClass} group-hover:-translate-x-[0.8px]`}>
+            <path d="M7.2 13.4H13.4" />
+            <path d="M11 11L13.4 13.4L11 15.8" />
+          </g>
+          <g className={`${motionClass} group-hover:translate-x-[0.8px]`}>
+            <path d="M24.8 18.6H18.6" strokeWidth={1.55} />
+            <path d="M21 16.2L18.6 18.6L21 21" strokeWidth={1.55} />
+          </g>
+        </svg>
+      );
+
+    case "pyramid-principle":
+      return (
+        <svg {...sharedProps}>
+          <path d="M16 7.4L9.2 15.2M16 7.4L22.8 15.2" opacity={0.45} />
+          <path
+            d="M9.2 17.8L6.8 23.2M9.2 17.8L11.6 23.2M22.8 17.8L20.4 23.2M22.8 17.8L25.2 23.2"
+            opacity={0.45}
+          />
+          <rect
+            x="13.4"
+            y="5.2"
+            width="5.2"
+            height="4"
+            rx="1.2"
+            className={`${motionClass} group-hover:-translate-y-[0.7px]`}
+          />
+          <rect x="6.8" y="14.2" width="4.8" height="3.6" rx="1" />
+          <rect x="20.4" y="14.2" width="4.8" height="3.6" rx="1" />
+          <circle cx="6.8" cy="24.5" r="1.25" />
+          <circle cx="11.6" cy="24.5" r="1.25" />
+          <circle cx="20.4" cy="24.5" r="1.25" />
+          <circle cx="25.2" cy="24.5" r="1.25" />
+        </svg>
+      );
+
+    case "theory-of-constraints":
+      return (
+        <svg {...sharedProps}>
+          <path d="M5.6 8.2H11L13.8 13.3H18.2L21 8.2H26.4" />
+          <path d="M5.6 23.8H11L13.8 18.7H18.2L21 23.8H26.4" />
+          <path d="M6.8 16H11.5" opacity={0.55} />
+          <path d="M20.5 16H25.2" opacity={0.55} />
+          <path d="M23.6 14.3L25.4 16L23.6 17.7" opacity={0.55} />
+          <rect
+            x="14.2"
+            y="13.8"
+            width="3.6"
+            height="4.4"
+            rx="1"
+            strokeWidth={1.55}
+            className={`${motionClass} group-hover:scale-[1.1]`}
+          />
+        </svg>
+      );
+
+    case "augustin-review-agent":
+      return (
+        <svg {...sharedProps}>
+          <path d="M16 5.4L24.5 8.6V15.4C24.5 20.6 20.9 24.4 16 26.4C11.1 24.4 7.5 20.6 7.5 15.4V8.6L16 5.4Z" />
+          <path d="M11.6 11.4H20.4" opacity={0.55} strokeWidth={1.2} />
+          <path d="M11.6 14.4H18.2" opacity={0.72} strokeWidth={1.2} />
+          <path d="M11.6 17.4H16.6" opacity={0.85} strokeWidth={1.2} />
+          <g className={`${motionClass} group-hover:-translate-y-[0.5px]`}>
+            <rect x="17.2" y="17.6" width="4.4" height="3.6" rx="0.9" />
+            <path d="M18.3 17.6V16.4C18.3 15.8 18.8 15.3 19.4 15.3C20 15.3 20.5 15.8 20.5 16.4V17.6" strokeWidth={1.2} />
+          </g>
+        </svg>
+      );
   }
 }

@@ -38,7 +38,7 @@ export default function HomePage() {
           <CopyCommandBar
             command={GLOBAL_INSTALL_COMMAND}
             claudePrompt={catalogInstallPrompt}
-            claudeHint="All 10 skills for Claude Web or Desktop (no terminal)"
+            claudeHint={`All ${SKILLS.length} skills for Claude Web or Desktop (no terminal)`}
             className="mt-6 max-w-[560px]"
           />
 
@@ -119,7 +119,7 @@ export default function HomePage() {
             >
               <div className="xl:sticky xl:top-[92px] xl:self-start">
                 <p className="font-mono text-[13px] tabular-nums text-foreground-400">
-                  04
+                  {String(SKILL_CATEGORIES.length + 1).padStart(2, "0")}
                 </p>
                 <h3
                   id="cat-workflows"

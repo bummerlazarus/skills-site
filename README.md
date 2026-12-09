@@ -25,6 +25,13 @@ Created by Edmund Mitchell under the MIT License. Every skill in this repository
 - `theology-precheck`: Separate cited Magisterial teaching from personal prudential opinion using only creator-pasted primary excerpts, routing uncited doctrinal claims to a `vatican.va` and `usccb.org` human verification list.
 - `slopmonster`: Score any draft out of 5 across AI vocabulary, synthetic sentence flips, em dashes, reflex rule-of-three lists, and unverified headcounts while protecting quoted prayers, creeds, and Scripture.
 
+### 04. Thinking & agent patterns
+
+- `thats-interesting`: Test and sharpen an assumption-reversing thesis using Murray S. Davis's sociology of interesting propositions before outlining or drafting.
+- `pyramid-principle`: Build clear R1/R2 memos, proposals, chapters, and strategy cases using Barbara Minto's answer-first SCQA, MECE logic trees, and assertion headings.
+- `theory-of-constraints`: Diagnose the single constraint capping throughput in a creator workflow, team, or apostolate and sequence focus and conflict-resolution moves.
+- `augustin-review-agent`: Set up a persistent, strictly read-only, source-locked Catholic doctrine reviewer agent blueprint (`Read, Grep, Glob` only, five-tier authority ladder, non-blocking gap reporting).
+
 ## Installing the skills
 
 ### Option 1: Claude Web and Claude Desktop (no terminal required)
@@ -37,7 +44,7 @@ Note on `slopmonster`: Claude Web and Claude Desktop users do not need Python or
 
 ### Option 2: CLI and Claude Code
 
-Install the full 10-skill catalog or a single skill with the Agent Skills CLI:
+Install the full 14-skill catalog or a single skill with the Agent Skills CLI:
 
 ```bash
 npx skills add bummerlazarus/skills-site
@@ -48,26 +55,28 @@ Or copy any `skills/<slug>/` folder directly into `~/.claude/skills/<slug>/`.
 
 ## Repository layout
 
-- `skills/`: Ten self-contained Agent Skill folders (`SKILL.md`, optional `references/`, and optional offline `scripts/deslop.py` for `slopmonster`) plus `skills/catalog.json`.
-- `scripts/validate_skills.py`: Deterministic validator checking catalog schema, YAML frontmatter, zero-network AST and text purity, and repository leak/formatting rules.
-- `tests/`: Python unit tests for `validate_skills.py` and `slopmonster/scripts/deslop.py`.
-- `src/`: Next.js App Router directory (`/` and `/skills/[slug]`) with server-rendered Claude App install prompts (`src/lib/installPrompts.ts`).
+- `AGENTS.md` / `CLAUDE.md` / `INDEX.md` / `CHANGELOG.md` / `SECURITY.md`: Layer 1 repository map, subsystem index, release history, and security policy.
+- `skills/`: Self-contained Agent Skill folders (`SKILL.md`, optional `references/`, optional offline `scripts/deslop.py` for `slopmonster`), `skills/CONTEXT.md`, and `skills/catalog.json`.
+- `scripts/validate_skills.py`: Deterministic validator checking catalog schema, YAML frontmatter, zero-network AST and text purity, delimiter boundaries, leak regexes, and UI parity.
+- `tests/`: Python unit tests for `validate_skills.py` and `slopmonster/scripts/deslop.py`, plus Node tests for `src/lib/installPrompts.ts`.
+- `src/`: Next.js App Router directory (`/`, `/skills/[slug]`) with hardened HTTP headers (`next.config.ts`) and server-only Claude App install prompts (`src/lib/installPrompts.ts`).
 - `LICENSE`: Root MIT License (`Edmund Mitchell`).
 
 ## Verification and build commands
 
-Run the Python skill validators and unit tests:
+Run the Python validators, unit tests, and Node prompt-boundary tests:
 
 ```bash
-python3 scripts/validate_skills.py
-python3 scripts/validate_skills.py --check-leaks --scope full
+python3 scripts/validate_skills.py --check-ui-parity --check-leaks --scope full
 python3 tests/test_deslop.py
 python3 -m unittest discover -s tests -p "test_*.py"
+node --experimental-strip-types --test tests/test_install_prompts.mjs
 ```
 
-Run TypeScript validation and build the static Next.js production bundle:
+Run security audit, TypeScript validation, and build the Next.js production bundle:
 
 ```bash
+pnpm audit
 pnpm typecheck
 pnpm build
 ```
@@ -78,3 +87,4 @@ Released under the [MIT License](LICENSE) (`Edmund Mitchell`).
 
 - `scaffold-project` builds on the Interpretable Context Methodology (ICM) by Jake Van Clief (MIT License).
 - `slopmonster` adapts [SlopMonster](https://github.com/ItsssssJack/SlopMonster) by Jack Roberts (MIT License, preserved in `skills/slopmonster/LICENSE`) and the no-slop pattern catalog from Every (MIT License).
+- `thats-interesting` draws cleanly on Murray S. Davis (*"That's Interesting!"*, 1971); `pyramid-principle` applies concepts from Barbara Minto's Pyramid Principle; `theory-of-constraints` applies concepts from Eliyahu M. Goldratt's Theory of Constraints. The MIT License applies strictly to the original clean-room skill files in this repository.

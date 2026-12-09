@@ -22,7 +22,7 @@ Therefore, this skill enforces two strict safeguards:
 
 1. Never adjudicate Catholic dogma from model memory, never invent or quote Catechism paragraphs, canons, conciliar passages, or papal texts that the writer did not paste into the session, and never declare a draft "doctrinally approved" or "free of error".
 2. Whenever a sentence in the draft states or implies what the Church teaches, what Scripture commands, what a council defined, or what Catholics are bound to believe or do without a matching pasted primary excerpt in the session, mark it `[HUMAN / PRIMARY-SOURCE CHECK REQUIRED: vatican.va / usccb.org]` and place it in the `Verify before publishing` section.
-3. Never flatten genuine Catholic freedom. Where the writer offers cultural commentary, pastoral strategy, devotional habits, parenting choices, or organizational advice, help the writer own those claims clearly as prudential judgment rather than erasing their perspective.
+3. Never flatten genuine Catholic freedom or overstate binding authority. Under Canon 749 §3, no doctrine is understood as infallibly defined unless that is manifestly evident; when source excerpts leave an exact tier unclear, mark the classification undetermined for primary-source review rather than escalating prudential counsel into defined dogma. Where the writer offers cultural commentary, pastoral strategy, devotional habits, parenting choices, or organizational advice, help the writer own those claims clearly as prudential judgment rather than erasing their perspective.
 4. Keep finished prose clean by placing all review flags and wording suggestions inside the structured precheck report rather than inserting inline warning tags into the draft itself.
 
 ## Three layers every Catholic draft should keep distinct
@@ -81,3 +81,7 @@ Suggested plain edit: "<calm revision that keeps the author's conviction while o
 1. <Location in draft>: "<exact doctrinal claim or reference lacking a pasted primary excerpt>"
    Status: [HUMAN / PRIMARY-SOURCE CHECK REQUIRED: vatican.va / usccb.org]
 ```
+
+## Scaling to full projects
+
+For one-off essays, use `/theology-precheck` directly in chat. If you want a persistent, read-only subagent or Claude Project configured to audit longer book chapters against local primary texts across sessions, see `/augustin-review-agent`.

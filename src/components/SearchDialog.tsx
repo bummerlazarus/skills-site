@@ -3,7 +3,11 @@
 import { CornerDownLeft, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { SKILLS } from "@/data/skills";
+import {
+  SKILLS,
+  SKILL_CATEGORIES,
+  SKILL_WORKFLOWS,
+} from "@/data/skills";
 
 interface SearchEntry {
   id: string;
@@ -19,8 +23,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     id: "overview",
     group: "Overview",
     title: "Catholic Creator Skills Overview",
-    snippet:
-      "Browse all 10 zero-network skills organized across 3 editorial stages and 2 guided workflows.",
+    snippet: `Browse all ${SKILLS.length} zero-network skills organized across ${SKILL_CATEGORIES.length} stages and ${SKILL_WORKFLOWS.length} guided workflows.`,
     href: "/",
     keywords: "overview home catalog catholic creator skills edmund mitchell",
   },

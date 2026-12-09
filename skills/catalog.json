@@ -23,6 +23,12 @@
       "number": "03",
       "title": "Reviewing and publishing",
       "description": "Audit quotations, separate Magisterial citations from personal opinion, and strip synthetic AI prose before publishing."
+    },
+    {
+      "id": "thinking-and-agent-patterns",
+      "number": "04",
+      "title": "Thinking & agent patterns",
+      "description": "Pressure-test assumptions, structure complex arguments, diagnose workflow bottlenecks, and configure source-locked reviewer agents."
     }
   ],
   "skills": [
@@ -184,9 +190,9 @@
         "afterMeta": "one-screen map · clean rooms",
         "afterSummary": "Routes Claude to the exact chapter room, source packet, or wiki decision needed.",
         "afterLines": [
-          "AGENTS.md routes chapters/, source-packets/, and wiki/ on one screen",
-          "wiki/index.md stores RSV-2CE citation and capitalization decisions once",
-          "Works on local disk or as copy-paste Claude Web Project instructions"
+          "AGENTS.md: Routes chapters/, source-packets/, and wiki/ on one screen",
+          "wiki/index.md: Stores RSV-2CE citation and capitalization decisions once",
+          "Dual mode: Works on local disk or as copy-paste Claude Web Project instructions"
         ]
       }
     },
@@ -241,8 +247,8 @@
         "afterSummary": "Sharpens the governing claim by inversion and ties every section to pasted sources.",
         "afterLines": [
           "Thesis: Treating lay work merely as fundraising for ministry hollows out craftsmanship",
-          "Section 1 ties directly to pasted Lumen Gentium 31 excerpt (S-01)",
-          "Section 3 flags [EVIDENCE GAP] where a concrete workplace example is needed"
+          "Section 1: Ties directly to pasted Lumen Gentium 31 excerpt (S-01)",
+          "Section 3: Flags [EVIDENCE GAP] where a concrete workplace example is needed"
         ]
       }
     },
@@ -294,7 +300,7 @@
         "afterLines": [
           "Page 1: Two verbatim talk excerpts + 4 progressive discussion questions",
           "Page 2: 5/10/30/10/5-minute pacing plan with gentle redirect phrasing",
-          "Reminds leaders to check vatican.va or parish clergy on outside doctrinal questions"
+          "Guardrail: Reminds leaders to check vatican.va or parish clergy on outside doctrinal questions"
         ]
       }
     },
@@ -565,8 +571,228 @@
         "afterSummary": "Replaces synthetic flips with plain verbs and leaves verbatim Gospel text untouched.",
         "afterLines": [
           "Protected quote: Keeps verbatim Luke 11:1 excerpt unchanged",
-          "Cuts 'not just X, it is Y' setup and states the plain claim",
-          "Replaces unverified reader count with [needs verified source or cut]"
+          "Line fix: Cuts 'not just X, it is Y' setup and states the plain claim",
+          "Proof check: Replaces unverified reader count with [needs verified source or cut]"
+        ]
+      }
+    },
+    {
+      "slug": "thats-interesting",
+      "name": "That's Interesting",
+      "categoryId": "thinking-and-agent-patterns",
+      "glyphId": "thats-interesting",
+      "tagline": "Test and sharpen an assumption-reversing thesis before you outline or draft.",
+      "lead": "Applies Murray S. Davis's sociology of interesting propositions to expose what one specific audience assumes without debate, isolate shared premises across split rooms, and turn flat truisms into grounded arguments.",
+      "installCommand": "npx skills add bummerlazarus/skills-site --skill thats-interesting",
+      "slashCommand": "/thats-interesting",
+      "author": "Edmund Mitchell",
+      "updatedAt": "December 2026",
+      "whatItDoes": [
+        "Pins the argument to one reader group (beginner or specialist) and names the specific taken-for-granted habit under examination.",
+        "Finds the hidden shared premise when an audience splits into warring camps so the thesis shifts both sides.",
+        "Audits candidate drafts against the 'Of course', 'So what?', and 'That is absurd' traps before writing prose."
+      ],
+      "whenToUse": "Use when an essay topic or talk outline feels true but polite or obvious, and you need a sharp, practically consequential thesis angle.",
+      "examplePrompts": [
+        "/thats-interesting test why my draft opening on parish hospitality feels obvious and offer three contrast angles",
+        "/thats-interesting find the shared hidden premise beneath both camps arguing over Christian social media",
+        "/thats-interesting audit this book chapter introduction against 'Of course' and 'So what?' before I rewrite",
+        "/thats-interesting build a four-move assumption-reversing spine from these talk notes"
+      ],
+      "pairsWith": [
+        "pyramid-principle",
+        "audience-angle-brief"
+      ],
+      "workflowRef": {
+        "slug": "diagnose-frame-and-structure",
+        "name": "Diagnose, Frame & Structure",
+        "stepLabel": "Step 2 of 3"
+      },
+      "needsFolder": false,
+      "firstAsk": "Test this topic or draft angle against my reader's assumptions and propose contrast angles: (describe topic or paste draft)",
+      "credit": "Clean-room skill by Edmund Mitchell (MIT License), inspired by Murray S. Davis (1971).",
+      "hasPythonScript": false,
+      "comparison": {
+        "prompt": "/thats-interesting sharpen my essay thesis on quiet Sabbath habits for busy Catholic families",
+        "beforeLabel": "Without skill",
+        "beforeMeta": "truism thesis · no deflection",
+        "beforeSummary": "Opens with a pious claim nobody disagrees with and leaves Sunday routines unchanged.",
+        "beforeLines": [
+          "Thesis: Catholic families should guard Sunday rest carefully",
+          "Pitch confuses monastic expectations with hectic household schedules",
+          "Gives readers agreement ('Of course') with zero change in practice"
+        ],
+        "afterLabel": "With skill",
+        "afterMeta": "targeted contrast · Tuesday action",
+        "afterSummary": "Challenges an exhausting household assumption while defending core Sunday priorities honestly.",
+        "afterLines": [
+          "Challenged premise: Sunday prep fails when treated as another weekend chore list",
+          "Sharpened claim: Treating Sunday peace as emotional calm makes normal noisy Sundays feel defective",
+          "Practical shift: Cuts Saturday catch-up errands in favor of shared parish hospitality"
+        ]
+      }
+    },
+    {
+      "slug": "pyramid-principle",
+      "name": "Pyramid Principle",
+      "categoryId": "thinking-and-agent-patterns",
+      "glyphId": "pyramid-principle",
+      "tagline": "Build clear R1/R2 memos, proposals, chapters, and strategy cases using Minto SCQA and MECE logic trees.",
+      "lead": "Organizes complex books, ministry proposals, leadership memos, and multi-section arguments around one named reader's question, explicit R1/R2 gaps, answer-first SCQA framing, and declarative assertion headings.",
+      "installCommand": "npx skills add bummerlazarus/skills-site --skill pyramid-principle",
+      "slashCommand": "/pyramid-principle",
+      "author": "Edmund Mitchell",
+      "updatedAt": "December 2026",
+      "whatItDoes": [
+        "Separates current observable pain (R1) from checkable target outcomes (R2) and keeps accepted background confined to the opening Situation.",
+        "Enforces mutually exclusive, collectively exhaustive (MECE) logic trees with declarative assertion headings and one consistent logic per group.",
+        "Flags corporate template filler and missing proof with explicit [EVIDENCE GAP] markers instead of inventing numbers or citations."
+      ],
+      "whenToUse": "Use when building or auditing multi-section books, parish or apostolate proposals, decision memos, or strategic briefs that carry heavy logical weight.",
+      "examplePrompts": [
+        "/pyramid-principle structure our diocesan youth retreat proposal around R1/R2 gaps and clear SCQA logic",
+        "/pyramid-principle audit this 2,500-word book chapter outline for blank headings and overlapping sections",
+        "/pyramid-principle check whether our annual team report mixes inductive and deductive reasoning in section two",
+        "/pyramid-principle turn these board briefing notes into an answer-first pyramid memo"
+      ],
+      "pairsWith": [
+        "thats-interesting",
+        "claim-outline"
+      ],
+      "workflowRef": {
+        "slug": "diagnose-frame-and-structure",
+        "name": "Diagnose, Frame & Structure",
+        "stepLabel": "Step 3 of 3"
+      },
+      "needsFolder": false,
+      "firstAsk": "Build or audit a Minto pyramid structure for this proposal, memo, or chapter: (name your reader and paste notes)",
+      "credit": "Clean-room skill by Edmund Mitchell (MIT License), applying Barbara Minto's Pyramid Principle.",
+      "hasPythonScript": false,
+      "comparison": {
+        "prompt": "/pyramid-principle restructure this parish apostolate launch proposal for our pastor and council",
+        "beforeLabel": "Without skill",
+        "beforeMeta": "4-step chronological dump · vague headings",
+        "beforeSummary": "Buries the recommendation on page four under background history and generic headings.",
+        "beforeLines": [
+          "Headings read 'Background', 'Considerations', and 'Implementation Roadmap'",
+          "Puts four paragraphs of history inside Section 2 after the opening",
+          "Lists three overlapping arguments under 'Benefits' with mixed logic"
+        ],
+        "afterLabel": "With skill",
+        "afterMeta": "R1/R2 spine · MECE assertions",
+        "afterSummary": "Answers the pastor's central question upfront and sequences non-overlapping proof cleanly.",
+        "afterLines": [
+          "Intro isolates accepted parish reality in Situation and states R1/R2 gap upfront",
+          "Section headings state testable operational claims ordered by priority",
+          "Marks uncosted volunteer hours as [EVIDENCE GAP] before final proposal review"
+        ]
+      }
+    },
+    {
+      "slug": "theory-of-constraints",
+      "name": "Theory of Constraints",
+      "categoryId": "thinking-and-agent-patterns",
+      "glyphId": "theory-of-constraints",
+      "tagline": "Diagnose the single constraint capping throughput in a creator workflow, team, or apostolate.",
+      "lead": "Applies Eliyahu M. Goldratt's bottleneck diagnosis, policy-constraint checks, five focusing steps, and conflict clouds to locate what actually limits finished output before buying tools or adding busywork.",
+      "installCommand": "npx skills add bummerlazarus/skills-site --skill theory-of-constraints",
+      "slashCommand": "/theory-of-constraints",
+      "author": "Edmund Mitchell",
+      "updatedAt": "December 2026",
+      "whatItDoes": [
+        "Pins down the delivered throughput unit, system boundary, available weekly hours, and quality floor before naming any bottleneck.",
+        "Distinguishes overloaded non-constraints and outdated policy rules from the single primary constraint via queue tracking and the lift test.",
+        "Sequences Exploit, explicit drop-list Subordination, and capacity expansion before dissolving hidden operational trade-offs."
+      ],
+      "whenToUse": "Use when a newsletter schedule, book production schedule, parish office, or media team feels perpetually behind and you want to find what actually sets the pace.",
+      "examplePrompts": [
+        "/theory-of-constraints diagnose why our weekly podcast and newsletter pipeline stalls every Thursday",
+        "/theory-of-constraints audit this parish communications workflow for leftover approval rules",
+        "/theory-of-constraints list what a solo writer must stop doing to protect weekly drafting hours",
+        "/theory-of-constraints build a five-part conflict cloud for quality checking versus weekly speed"
+      ],
+      "pairsWith": [
+        "thats-interesting",
+        "scaffold-project"
+      ],
+      "workflowRef": {
+        "slug": "diagnose-frame-and-structure",
+        "name": "Diagnose, Frame & Structure",
+        "stepLabel": "Step 1 of 3"
+      },
+      "needsFolder": false,
+      "firstAsk": "Diagnose the primary constraint in this workflow or team: (describe your goal, finished output unit, and weekly steps)",
+      "credit": "Clean-room skill by Edmund Mitchell (MIT License), applying Eliyahu M. Goldratt's Theory of Constraints.",
+      "hasPythonScript": false,
+      "comparison": {
+        "prompt": "/theory-of-constraints diagnose why my weekly Catholic newsletter and video studio ship late",
+        "beforeLabel": "Without skill",
+        "beforeMeta": "buys software · misses queue",
+        "beforeSummary": "Buys faster editing tools for a stage that is actually waiting on undecided topic pitches.",
+        "beforeLines": [
+          "Upgrades video editing PC because editing feels rushed on Friday",
+          "Optimizes thumbnail prep, piling even more unfinished drafts upstream",
+          "Ignores Tuesday topic-approval delay that starves three downstream steps"
+        ],
+        "afterLabel": "With skill",
+        "afterMeta": "policy limit found · clear drop list",
+        "afterSummary": "Proves Tuesday topic lock is the constraint via the lift test and protects solo focus hours.",
+        "afterLines": [
+          "Defines delivered throughput as verified weekly issues sent cleanly",
+          "Flags multi-pass thumbnail tinkering as downstream noise to drop cleanly",
+          "Fixes Monday research lock at zero new tool cost before considering freelancers"
+        ]
+      }
+    },
+    {
+      "slug": "augustin-review-agent",
+      "name": "Augustin Review Agent",
+      "categoryId": "thinking-and-agent-patterns",
+      "glyphId": "augustin-review-agent",
+      "tagline": "Set up a persistent, strictly read-only, source-locked Catholic doctrine reviewer agent blueprint.",
+      "lead": "Packages the architectural pattern behind a trustworthy theological reviewer: creator-supplied vetted source fences with web search off, a five-tier theological authority framework grounded in Canon 749 §3 restraint on infallible definition, and non-blocking gap reporting inside a read-only subagent or Claude Project.",
+      "installCommand": "npx skills add bummerlazarus/skills-site --skill augustin-review-agent",
+      "slashCommand": "/augustin-review-agent",
+      "author": "Edmund Mitchell",
+      "updatedAt": "December 2026",
+      "whatItDoes": [
+        "Provides a ready-to-save .claude/agents/doctrine-reviewer.md template restricted technically to Read, Grep, and Glob tools only.",
+        "Includes companion Claude Web and Desktop Project setup instructions locking reviews to creator-supplied texts with open web search disabled.",
+        "Applies the five-tier Catholic teaching ladder, Canon 749 §3 infallibility restraint, and non-blocking gap logging."
+      ],
+      "whenToUse": "Use when setting up a reusable doctrinal review companion for a Catholic book manuscript, study series, or parish curriculum across multiple sessions.",
+      "examplePrompts": [
+        "/augustin-review-agent set up a strictly read-only .claude/agents/doctrine-reviewer.md subagent for my manuscript folder",
+        "/augustin-review-agent generate Claude Project instructions locked to my uploaded Catechism and encyclical PDFs",
+        "/augustin-review-agent audit this book chapter against my local references folder without altering my prose",
+        "/augustin-review-agent classify each doctrinal assertion in these notes using the five-tier theological authority framework"
+      ],
+      "pairsWith": [
+        "theology-precheck",
+        "citation-and-quote-audit"
+      ],
+      "workflowRef": null,
+      "needsFolder": false,
+      "firstAsk": "Set up a read-only source-locked Catholic doctrine reviewer (tell me if you want the Claude Code subagent template or Claude Web Project instructions):",
+      "credit": "Original clean-room agent pattern by Edmund Mitchell (MIT License).",
+      "hasPythonScript": false,
+      "comparison": {
+        "prompt": "/augustin-review-agent review Chapter 4 against my local references folder without altering my writing",
+        "beforeLabel": "Without skill",
+        "beforeMeta": "open web · blurred authority · rewrites prose",
+        "beforeSummary": "Checks theology via generic chat search, flattens dogma with opinion, and silently rewrites sentences.",
+        "beforeLines": [
+          "Quotes unvetted internet aphorism from blog search or training recall",
+          "Labels a helpful pastoral suggestion as settled Catholic requirement",
+          "Directly edits the manuscript file and erases the author's tone"
+        ],
+        "afterLabel": "With skill",
+        "afterMeta": "Read-only fence · 5 tiers · non-blocking",
+        "afterSummary": "Locks tools to Read/Grep/Glob, applies the five-tier authority framework with Canon 749 §3 restraint, and completes the full audit.",
+        "afterLines": [
+          "Quotes verbatim excerpt read from local references/ folder with exact paragraph",
+          "Labels pastoral aside cleanly as Tier 5 Prudential Judgment",
+          "Logs missing encyclical [UNVERIFIABLE: check vatican.va] and finishes remaining sections"
         ]
       }
     }
@@ -607,6 +833,25 @@
         {
           "slash": "/slopmonster",
           "skillSlug": "slopmonster"
+        }
+      ]
+    },
+    {
+      "slug": "diagnose-frame-and-structure",
+      "title": "Diagnose, Frame & Structure",
+      "description": "Locate the primary workflow bottleneck first, test the core assumption against your reader, and arrange the argument into a clear SCQA pyramid.",
+      "steps": [
+        {
+          "slash": "/theory-of-constraints",
+          "skillSlug": "theory-of-constraints"
+        },
+        {
+          "slash": "/thats-interesting",
+          "skillSlug": "thats-interesting"
+        },
+        {
+          "slash": "/pyramid-principle",
+          "skillSlug": "pyramid-principle"
         }
       ]
     }
@@ -711,6 +956,26 @@
       "prompt": "strip 'not just X, but Y' flips and em dashes without changing my voice",
       "slash": "/slopmonster",
       "slug": "slopmonster"
+    },
+    {
+      "prompt": "challenge a flat truism and find three sharp contrast angles for my reader",
+      "slash": "/thats-interesting",
+      "slug": "thats-interesting"
+    },
+    {
+      "prompt": "build an answer-first R1/R2 pyramid memo with clear assertion headings",
+      "slash": "/pyramid-principle",
+      "slug": "pyramid-principle"
+    },
+    {
+      "prompt": "locate the single workflow constraint and name what non-bottleneck work stops",
+      "slash": "/theory-of-constraints",
+      "slug": "theory-of-constraints"
+    },
+    {
+      "prompt": "configure a read-only doctrine reviewer subagent locked to local Church texts",
+      "slash": "/augustin-review-agent",
+      "slug": "augustin-review-agent"
     }
   ]
 }

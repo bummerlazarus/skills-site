@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 sys.dont_write_bytecode = True
@@ -19,6 +20,7 @@ sys.dont_write_bytecode = True
 SLOPMONSTER_SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "slopmonster" / "scripts"
 sys.path.insert(0, str(SLOPMONSTER_SCRIPTS))
 
+import deslop as deslop_mod  # noqa: E402
 from deslop import (  # noqa: E402
     PROOF,
     VOCAB,
@@ -417,6 +419,69 @@ def run_regression_suite():
         check('--view keeps the selected heading', r.returncode == 1 and 'Title Case' in r.stdout,
               f'exit {r.returncode}: {r.stdout[:160]}')
         check('--view on the clean section passes', rc(_th, '--view', 'view-about') == 0)
+
+        # ── ReDoS linear-time guards and safe CLI argument error exits ───────────────
+        t0 = time.monotonic()
+        _digits_hits = list(PROOF.finditer('1' * 2000 + ' end'))
+        _spaces_hits = list(PROOF.finditer('1' * 500 + ' ' * 500 + 'end'))
+        _elapsed_proof = time.monotonic() - t0
+        check('PROOF rejects non-word digits cleanly without catastrophic backtracking',
+              _digits_hits == [] and _spaces_hits == [] and _elapsed_proof < 0.25,
+              f'elapsed={_elapsed_proof:.4f}s')
+
+        t1 = time.monotonic()
+        _unclosed_comments = '<!-- ' * 8000
+        _comment_prose = markdown_prose(_unclosed_comments)
+        _comment_heads = md_headings(_unclosed_comments)
+        _unclosed_scripts = '<script> ' * 8000
+        _script_text = visible_text(_unclosed_scripts)
+        _script_heads = html_headings(_unclosed_scripts)
+        _alternating = '<script>' * 10000 + '<style>' * 10000
+        _alt_text = visible_text(_alternating)
+        _elapsed_scan = time.monotonic() - t1
+        check('unclosed comment/script/alternating strippers stay linear under adversarial input',
+              _elapsed_scan < 0.25 and _comment_heads == [] and _script_heads == [] and _alt_text == '',
+              f'elapsed={_elapsed_scan:.4f}s, prose_len={len(_comment_prose)}, text_len={len(_script_text)}, alt_len={len(_alt_text)}')
+
+        # Unicode casefold safety: Turkish capital İ before <script> must not shift slice offsets
+        _turkish_html = '<p>\u0130<script>var x = 1;</script>End</p>'
+        _turkish_vis = visible_text(_turkish_html)
+        check('Turkish capital I-with-dot before script keeps exact End offset',
+              _turkish_vis == '\u0130 End', repr(_turkish_vis))
+
+        # Bounded file read rejects oversized files via fd check without full allocation
+        _limit_file = os.path.join(_dir, 'oversized.md')
+        with open(_limit_file, 'w', encoding='utf-8') as fh:
+            fh.write('x' * 200)
+        _orig_limit = deslop_mod.MAX_FILE_BYTES
+        try:
+            deslop_mod.MAX_FILE_BYTES = 64
+            try:
+                deslop_mod.read_utf8(_limit_file)
+                check('read_utf8 rejects files above MAX_FILE_BYTES', False, 'expected ValueError')
+            except ValueError as exc:
+                check('read_utf8 rejects files above MAX_FILE_BYTES', 'exceeds' in str(exc), str(exc))
+        finally:
+            deslop_mod.MAX_FILE_BYTES = _orig_limit
+
+        # Bounded binary read must normalize CRLF so YAML frontmatter strips identically to LF
+        _crlf_md = os.path.join(_dir, 'crlf_frontmatter.md')
+        with open(_crlf_md, 'wb') as fh:
+            fh.write(b'---\r\ntitle: Delve\r\n---\r\n\r\nSix nails per shingle.\r\n')
+        check('read_utf8 normalizes CRLF to LF',
+              '\r' not in deslop_mod.read_utf8(_crlf_md),
+              repr(deslop_mod.read_utf8(_crlf_md)))
+        check('CRLF markdown strips YAML frontmatter identically to LF through CLI',
+              rc(_crlf_md) == 0,
+              f'exit {rc(_crlf_md)}')
+
+        for bad_cli in ([sys.executable, '-B', deslop_script, '--markdown'],
+                        [sys.executable, '-B', deslop_script, _th, '--view']):
+            r_bad = subprocess.run(bad_cli, capture_output=True, text=True,
+                                   encoding='utf-8', errors='replace')
+            check(f'CLI exits 2 without traceback on {bad_cli[3:]}',
+                  r_bad.returncode == 2 and 'Traceback' not in r_bad.stderr,
+                  f'rc={r_bad.returncode}, stderr={r_bad.stderr[:160]}')
     finally:
         shutil.rmtree(_dir, ignore_errors=True)
 

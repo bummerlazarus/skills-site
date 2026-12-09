@@ -3,6 +3,13 @@ node_modules/
 out/
 .vercel/
 .worktrees/
+.env*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+inbox/
+archive/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
