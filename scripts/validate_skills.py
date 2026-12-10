@@ -712,6 +712,27 @@ def validate_structure(root: Path, require_count: int | None = None) -> list[str
                     f"skills/catalog.json:1: skill '{slug}' field '{meta_field}' must be a non-empty string"
                 )
 
+        credit_links = entry.get("creditLinks")
+        if credit_links is not None:
+            if not isinstance(credit_links, list) or not credit_links:
+                errors.append(
+                    f"skills/catalog.json:1: skill '{slug}' field 'creditLinks' must be a non-empty list when present"
+                )
+            else:
+                for link in credit_links:
+                    if (
+                        not isinstance(link, dict)
+                        or set(link) != {"label", "url"}
+                        or not isinstance(link.get("label"), str)
+                        or not link["label"].strip()
+                        or re.search(r"[\[\]\n]", link["label"])
+                        or not isinstance(link.get("url"), str)
+                        or not re.fullmatch(r"https://[A-Za-z0-9.-]+(?:/[^\s\"'<>()\[\]`]*)?", link["url"])
+                    ):
+                        errors.append(
+                            f"skills/catalog.json:1: skill '{slug}' creditLinks entries need exactly a non-empty 'label' and an https 'url'"
+                        )
+
         for bool_field in ("needsFolder", "hasPythonScript"):
             if not isinstance(entry.get(bool_field), bool):
                 errors.append(

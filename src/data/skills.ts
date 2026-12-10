@@ -59,6 +59,7 @@ export interface Skill {
   needsFolder: boolean;
   firstAsk: string;
   credit: string;
+  creditLinks?: { label: string; url: string }[];
   hasPythonScript: boolean;
 }
 

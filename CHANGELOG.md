@@ -2,6 +2,14 @@
 
 All notable changes to the Catholic Creator Skills catalog, directory UI, and security architecture are recorded here.
 
+## 0.3.0 (2026-12-09)
+
+### Added
+- `/changelog` page with plain-language release notes (`src/data/changelog.ts`) and a footer link.
+- `/llms.txt` route generated from `skills/catalog.json` at build time.
+- Optional `creditLinks` catalog field (validated: non-empty label, https URL) rendered under License & credit; `scaffold-project` now links Jake Van Clief's YouTube channel and the ICM paper (arXiv 2603.16021).
+- `CONTRIBUTING.md`, issue forms (skill idea, bug report), and a pull request checklist; security reports route to GitHub private vulnerability reporting.
+
 ## 0.2.1 (2026-12-09)
 
 ### Security

@@ -229,6 +229,33 @@ class ValidateSkillsTests(unittest.TestCase):
             self.assertEqual(validate_skills.check_leaks(root, "phase2a"), [])
             self.assertEqual(validate_skills.check_leaks(root, "full"), [])
 
+    def test_credit_links_validated(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _make_clean_fixture(root)
+            catalog_path = root / "skills" / "catalog.json"
+            data = json.loads(catalog_path.read_text(encoding="utf-8"))
+            data["skills"][0]["creditLinks"] = [
+                {"label": "Method author", "url": "https://example.org/method"}
+            ]
+            catalog_path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(validate_skills.validate_structure(root), [])
+
+            for bad in (
+                [],
+                [{"label": "No url"}],
+                [{"label": "Plain http", "url": "http://example.org"}],
+                [{"label": "Script", "url": "javascript:alert(1)"}],
+                [{"label": "", "url": "https://example.org"}],
+                [{"label": "Bad ] label", "url": "https://example.org"}],
+                [{"label": "Paren", "url": "https://example.org/a)b"}],
+                [{"label": "Space", "url": "https://example.org/a b"}],
+            ):
+                data["skills"][0]["creditLinks"] = bad
+                catalog_path.write_text(json.dumps(data), encoding="utf-8")
+                errors = validate_skills.validate_structure(root)
+                self.assertTrue(any("creditLinks" in err for err in errors), (bad, errors))
+
     def test_catalog_directory_mismatch_detected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

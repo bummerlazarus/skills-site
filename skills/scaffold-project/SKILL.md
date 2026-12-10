@@ -12,6 +12,8 @@ Organize a multi-session creative project so Claude loads only the notes relevan
 
 Based on Jake Van Clief's Interpretable Context Methodology (ICM, MIT License), adapted for writers, book authors, public speakers, and podcast hosts working in either local folders or cloud-only Claude Web Projects.
 
+Method source: Van Clief and McDermott, "Interpretable Context Methodology: Folder Structure as Agentic Architecture" (2026), https://arxiv.org/abs/2603.16021. Jake Van Clief teaches ICM on YouTube at https://www.youtube.com/@JEVanClief.
+
 ## Examples of when to use this skill
 
 - You are starting a 10-chapter Catholic trade book manuscript and want chapter drafts, primary-source packets, and editorial decisions separated cleanly across months of writing.

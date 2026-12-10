@@ -75,6 +75,7 @@ export default async function SkillDetailPage({
     "",
     "## License & credit",
     skill.credit,
+    ...(skill.creditLinks ?? []).map((link) => `- [${link.label}](${link.url})`),
   ].join("\n");
 
   const claudeHint =
@@ -323,6 +324,22 @@ export default async function SkillDetailPage({
                 <p className="mt-2 text-[13px] leading-[1.55] text-pretty text-foreground-300 dark:text-gray-1100">
                   {skill.credit}
                 </p>
+                {skill.creditLinks && skill.creditLinks.length > 0 && (
+                  <ul className="mt-2 space-y-1 text-[13px] leading-5">
+                    {skill.creditLinks.map((link) => (
+                      <li key={link.url}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-[3px] text-foreground-300 underline decoration-foreground-400/50 underline-offset-4 transition-colors hover:text-foreground-100 hover:decoration-foreground-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:text-gray-1100 dark:focus-visible:ring-[#41a4ff]"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           </aside>

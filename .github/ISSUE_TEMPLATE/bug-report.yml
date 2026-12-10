@@ -1,0 +1,27 @@
+name: Bug report
+description: A broken page, install command, or skill that gives poor output
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where did it happen?
+      description: Skill name or page URL.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: How were you using it?
+      options:
+        - Claude Web or Desktop (pasted prompt)
+        - Claude Code (npx install)
+        - Just browsing the site
+    validations:
+      required: true

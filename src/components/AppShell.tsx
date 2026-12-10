@@ -209,7 +209,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   open sourced on GitHub
                 </a>
-                .
+                .{" "}
+                <Link
+                  href="/changelog"
+                  className="rounded-[3px] text-foreground-300 underline decoration-foreground-400/50 underline-offset-4 transition-colors hover:text-foreground-100 hover:decoration-foreground-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:focus-visible:ring-[#41a4ff]"
+                >
+                  Changelog
+                </Link>
               </p>
             </div>
           </footer>

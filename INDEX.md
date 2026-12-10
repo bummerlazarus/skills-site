@@ -17,6 +17,8 @@ Subsystems, active web routes, skill modules, and verification entry points for 
 |---|---|---|
 | `/` | Directory overview, stage groups, guided workflows, hero CLI and Claude App bundle install | Public static route |
 | `/skills/[slug]` | Per-skill interactive retro monitor, copyable CLI and Claude App prompts, before/after showcase, and examples | Public SSG route |
+| `/changelog` | Plain-language release notes for visitors (data in `src/data/changelog.ts`) | Public static route |
+| `/llms.txt` | Plain-text catalog summary for AI tools, generated from `skills/catalog.json` | Public static route |
 | `/test` | Warm Sand token, typography, card, and glyph test bench | Local development (`NODE_ENV=development` or `ENABLE_TEST_ROUTES=1` only; returns `404` otherwise) |
 | `/test/skill` | Retro mini-monitor skill hero test bench | Local development (`NODE_ENV=development` or `ENABLE_TEST_ROUTES=1` only; returns `404` otherwise) |
 

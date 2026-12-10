@@ -21,4 +21,4 @@ Every skill published under `skills/` runs completely offline inside Claude Web,
 
 ## Reporting a security issue
 
-Please do not open a public GitHub issue for suspected security vulnerabilities, prompt-injection bypasses, or leaked internal files. Contact the repository maintainer directly via GitHub security advisories or private email so issues can be audited and patched before public disclosure.
+Please do not open a public GitHub issue for suspected security vulnerabilities, prompt-injection bypasses, or leaked internal files. Report it privately through [GitHub private vulnerability reporting](https://github.com/bummerlazarus/skills-site/security/advisories/new) so it can be checked and patched before public disclosure.

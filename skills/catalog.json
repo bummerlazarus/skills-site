@@ -175,6 +175,16 @@
       "needsFolder": true,
       "firstAsk": "Set up a project workspace for my book, newsletter series, or podcast (tell me if you use local folders or Claude Web Projects).",
       "credit": "Based on the Interpretable Context Methodology (ICM) by Jake Van Clief (MIT License).",
+      "creditLinks": [
+        {
+          "label": "Jake Van Clief on YouTube",
+          "url": "https://www.youtube.com/@JEVanClief"
+        },
+        {
+          "label": "ICM paper (Van Clief and McDermott, 2026, arXiv)",
+          "url": "https://arxiv.org/abs/2603.16021"
+        }
+      ],
       "hasPythonScript": false,
       "comparison": {
         "prompt": "/scaffold-project set up a workspace for my 10-chapter book manuscript",

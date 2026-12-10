@@ -1,0 +1,30 @@
+name: Skill idea
+description: Suggest a new skill for Catholic creators
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What job should the skill do?
+      description: One or two sentences. Example, "Turn a homily transcript into a parish bulletin summary."
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who is it for?
+      description: Writers, speakers, podcasters, catechists, parish staff, or someone else.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Is it based on a published method?
+      description: Name the author and work so it can be credited. Please do not paste copyrighted text.
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Offline check
+      options:
+        - label: This skill can work without web access or outside API calls.
+          required: true

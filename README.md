@@ -56,6 +56,7 @@ Or copy any `skills/<slug>/` folder directly into `~/.claude/skills/<slug>/`.
 ## Repository layout
 
 - `AGENTS.md` / `CLAUDE.md` / `INDEX.md` / `CHANGELOG.md` / `SECURITY.md`: Layer 1 repository map, subsystem index, release history, and security policy.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): how to suggest a skill, report a bug, or open a pull request.
 - `skills/`: Self-contained Agent Skill folders (`SKILL.md`, optional `references/`, optional offline `scripts/deslop.py` for `slopmonster`), `skills/CONTEXT.md`, and `skills/catalog.json`.
 - `scripts/validate_skills.py`: Deterministic validator checking catalog schema, YAML frontmatter, zero-network AST and text purity, delimiter boundaries, leak regexes, and UI parity.
 - `tests/`: Python unit tests for `validate_skills.py` and `slopmonster/scripts/deslop.py`, plus Node tests for `src/lib/installPrompts.ts`.
@@ -85,6 +86,6 @@ pnpm build
 
 Released under the [MIT License](LICENSE) (`Edmund Mitchell`).
 
-- `scaffold-project` builds on the Interpretable Context Methodology (ICM) by Jake Van Clief (MIT License).
+- `scaffold-project` builds on the Interpretable Context Methodology (ICM) by [Jake Van Clief](https://www.youtube.com/@JEVanClief) (MIT License). Paper: [Interpretable Context Methodology: Folder Structure as Agentic Architecture](https://arxiv.org/abs/2603.16021) (Van Clief and McDermott, 2026).
 - `slopmonster` adapts [SlopMonster](https://github.com/ItsssssJack/SlopMonster) by Jack Roberts (MIT License, preserved in `skills/slopmonster/LICENSE`) and the no-slop pattern catalog from Every (MIT License).
 - `thats-interesting` draws cleanly on Murray S. Davis (*"That's Interesting!"*, 1971); `pyramid-principle` applies concepts from Barbara Minto's Pyramid Principle; `theory-of-constraints` applies concepts from Eliyahu M. Goldratt's Theory of Constraints. The MIT License applies strictly to the original clean-room skill files in this repository.
