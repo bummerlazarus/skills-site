@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import {
   getCatalogInstallPrompt,
   getSkillInstallPrompt,
+  getSkillPromptFiles,
 } from "../src/lib/installPrompts.ts";
 
 const REPO_ROOT = path.resolve(
@@ -60,6 +61,83 @@ describe("installPrompts security and delimiter boundary", () => {
     assert.ok(slop.includes("===== FILE: slopmonster/scripts/deslop.py ====="));
   });
 
+  it("returns readable bundle files for every live skill and matches install prompt set", () => {
+    const catalog = JSON.parse(
+      fs.readFileSync(path.join(LIVE_SKILLS_ROOT, "catalog.json"), "utf8")
+    );
+    for (const skill of catalog.skills) {
+      const files = getSkillPromptFiles(skill.slug, LIVE_SKILLS_ROOT);
+      assert.ok(files.length >= 1, `Missing prompt files for ${skill.slug}`);
+      assert.equal(files[0].relPath, "SKILL.md", `${skill.slug} must list SKILL.md first`);
+      assert.ok(files[0].content.length > 0, `${skill.slug} SKILL.md must be non-empty`);
+      assert.equal(
+        files[0].lineCount,
+        files[0].content.split("\n").length,
+        `${skill.slug} lineCount must match newlines`
+      );
+    }
+
+    const slopFiles = getSkillPromptFiles("slopmonster", LIVE_SKILLS_ROOT);
+    assert.deepEqual(
+      slopFiles.map((f) => f.relPath),
+      [
+        "SKILL.md",
+        "LICENSE",
+        "references/noslop-patterns.md",
+        "references/signs-of-ai-writing.md",
+        "scripts/deslop.py",
+      ]
+    );
+
+    const slopPrompt = getSkillInstallPrompt("slopmonster", LIVE_SKILLS_ROOT);
+    const emittedHeaders = [...slopPrompt.matchAll(/^===== FILE: slopmonster\/([^\n]+) =====$/gm)].map(
+      (m) => m[1]
+    );
+    assert.deepEqual(
+      slopFiles.map((f) => f.relPath),
+      emittedHeaders
+    );
+  });
+
+  it("isolates cached getSkillPromptFiles records when called without skillsRootOverride", () => {
+    const prevCwd = process.cwd();
+    if (prevCwd !== REPO_ROOT) {
+      process.chdir(REPO_ROOT);
+    }
+    try {
+      const first = getSkillPromptFiles("source-packet-prep");
+      const second = getSkillPromptFiles("source-packet-prep");
+      const originalContent = first[0].content;
+      const expectedLength = second.length;
+
+      assert.notEqual(first, second, "Cache hit must return a fresh array");
+      assert.notEqual(first[0], second[0], "Cache hit must return cloned file records");
+      assert.equal(second[0].content, originalContent);
+
+      first[0].content = "MUTATED_BY_CALLER";
+      first.push({ relPath: "injected.md", content: "bad", lineCount: 1 });
+      second[0].content = "MUTATED_CACHE_HIT";
+      second.push({ relPath: "injected-hit.md", content: "bad", lineCount: 1 });
+
+      const third = getSkillPromptFiles("source-packet-prep");
+      assert.equal(third.length, expectedLength);
+      assert.equal(third[0].content, originalContent);
+      assert.equal(
+        third[0].content,
+        fs.readFileSync(
+          path.join(LIVE_SKILLS_ROOT, "source-packet-prep", "SKILL.md"),
+          "utf8"
+        )
+          .replace(/\r\n?/g, "\n")
+          .replace(/\n+$/, "")
+      );
+    } finally {
+      if (process.cwd() !== prevCwd) {
+        process.chdir(prevCwd);
+      }
+    }
+  });
+
   it("rejects symlinked skill directory cleanly", () => {
     const { tmpDir, skillsDir } = makeTempSkillsFixture();
     try {
@@ -70,6 +148,10 @@ describe("installPrompts security and delimiter boundary", () => {
 
       assert.throws(
         () => getSkillInstallPrompt("evil-skill", skillsDir),
+        /Symlink not permitted/
+      );
+      assert.throws(
+        () => getSkillPromptFiles("evil-skill", skillsDir),
         /Symlink not permitted/
       );
     } finally {
@@ -93,6 +175,10 @@ describe("installPrompts security and delimiter boundary", () => {
 
       assert.throws(
         () => getSkillInstallPrompt("alpha-skill", skillsDir),
+        /Symlink not permitted/
+      );
+      assert.throws(
+        () => getSkillPromptFiles("alpha-skill", skillsDir),
         /Symlink not permitted/
       );
 
@@ -135,6 +221,10 @@ describe("installPrompts security and delimiter boundary", () => {
         );
         assert.throws(
           () => getSkillInstallPrompt("alpha-skill", skillsDir),
+          /Prompt delimiter sequence forbidden/
+        );
+        assert.throws(
+          () => getSkillPromptFiles("alpha-skill", skillsDir),
           /Prompt delimiter sequence forbidden/
         );
         assert.throws(

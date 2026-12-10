@@ -183,7 +183,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <SidebarNav />
         </aside>
 
-        <main className="min-w-0 outline-none">{children}</main>
+        <div className="flex min-h-[calc(100dvh-72px)] min-w-0 flex-col">
+          <main className="min-w-0 flex-1 outline-none">{children}</main>
+          <footer className="mt-auto border-t border-gray-300/70 dark:border-white/[0.06]">
+            <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-2 px-4 py-8 text-[13px] leading-5 text-foreground-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 md:px-12">
+              <p>
+                Made with care by{" "}
+                <a
+                  href="https://www.edmundmitchell.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-[3px] text-foreground-300 underline decoration-foreground-400/50 underline-offset-4 transition-colors hover:text-foreground-100 hover:decoration-foreground-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:focus-visible:ring-[#41a4ff]"
+                >
+                  Edmund Mitchell &amp; Cordis
+                </a>
+                .
+              </p>
+              <p>
+                Skills are{" "}
+                <a
+                  href="https://github.com/bummerlazarus/skills-site"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-[3px] text-foreground-300 underline decoration-foreground-400/50 underline-offset-4 transition-colors hover:text-foreground-100 hover:decoration-foreground-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:focus-visible:ring-[#41a4ff]"
+                >
+                  open sourced on GitHub
+                </a>
+                .
+              </p>
+            </div>
+          </footer>
+        </div>
       </div>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />

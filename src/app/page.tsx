@@ -29,10 +29,10 @@ export default function HomePage() {
             Catholic Creator Skills
           </h1>
 
-          <p className="mt-4 max-w-[480px] text-[16px] leading-[1.6] text-pretty text-foreground-300 dark:text-gray-1100">
+          <p className="mt-4 max-w-[520px] text-[16px] leading-[1.6] text-pretty text-foreground-300 dark:text-gray-1100">
             Zero-network Agent Skills for Catholic writers, speakers,
             podcasters, and educators. Paste straight into Claude Web or
-            Desktop, or install from the terminal.
+            Desktop, or install from the terminal. Curated by Edmund Mitchell.
           </p>
 
           <CopyCommandBar

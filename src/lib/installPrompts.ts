@@ -18,9 +18,16 @@ const ALLOWED_SKILL_FILENAMES = new Set(["LICENSE"]);
 const SKIP_FILES = new Set([".DS_Store"]);
 const PROMPT_DELIMITER_RE = /^={3,}\s*(?:FILE|END\s+FILE)\b/im;
 
+export interface SkillPromptFile {
+  relPath: string;
+  content: string;
+  lineCount: number;
+}
+
 const SLOPMONSTER_APP_NOTE =
   "Note for Claude Web and Claude Desktop users: You can run SlopMonster's 5-group manual checklist directly from SKILL.md in chat without running Python locally, unless a local terminal or code-execution environment is active.";
 
+const skillFilesCache = new Map<string, SkillPromptFile[]>();
 const skillPromptCache = new Map<string, string>();
 let catalogPromptCache: string | null = null;
 
@@ -181,17 +188,12 @@ function collectSkillFiles(
   });
 }
 
-export function getSkillInstallPrompt(
+function loadValidatedSkillFiles(
   slug: string,
   skillsRootOverride?: string
-): string {
+): SkillPromptFile[] {
   if (!SLUG_PATTERN.test(slug)) {
     throw new Error(`Invalid skill slug: ${slug}`);
-  }
-
-  if (!skillsRootOverride) {
-    const cached = skillPromptCache.get(slug);
-    if (cached) return cached;
   }
 
   const realRoot = resolveSkillsRoot(skillsRootOverride);
@@ -212,6 +214,57 @@ export function getSkillInstallPrompt(
     throw new Error('Skill "slopmonster" is missing required scripts/deslop.py');
   }
 
+  return relFiles.map((relPosix) => {
+    assertSafeRelativeSkillPath(relPosix);
+    const rawText = readSkillFileStrict(
+      path.join(realSkillDir, relPosix),
+      realRoot
+    );
+    const lineCount = rawText === "" ? 0 : rawText.split("\n").length;
+    return {
+      relPath: relPosix,
+      content: rawText,
+      lineCount,
+    };
+  });
+}
+
+export function getSkillPromptFiles(
+  slug: string,
+  skillsRootOverride?: string
+): SkillPromptFile[] {
+  if (!SLUG_PATTERN.test(slug)) {
+    throw new Error(`Invalid skill slug: ${slug}`);
+  }
+
+  if (!skillsRootOverride) {
+    const cached = skillFilesCache.get(slug);
+    if (cached) {
+      return cached.map((file) => ({ ...file }));
+    }
+  }
+
+  const files = loadValidatedSkillFiles(slug, skillsRootOverride);
+  if (!skillsRootOverride) {
+    skillFilesCache.set(slug, files);
+  }
+  return files.map((file) => ({ ...file }));
+}
+
+export function getSkillInstallPrompt(
+  slug: string,
+  skillsRootOverride?: string
+): string {
+  if (!SLUG_PATTERN.test(slug)) {
+    throw new Error(`Invalid skill slug: ${slug}`);
+  }
+
+  if (!skillsRootOverride) {
+    const cached = skillPromptCache.get(slug);
+    if (cached) return cached;
+  }
+
+  const files = getSkillPromptFiles(slug, skillsRootOverride);
   const lines: string[] = [];
 
   if (slug === "slopmonster") {
@@ -225,15 +278,10 @@ export function getSkillInstallPrompt(
     ""
   );
 
-  for (const relPosix of relFiles) {
-    assertSafeRelativeSkillPath(relPosix);
-    const rawText = readSkillFileStrict(
-      path.join(realSkillDir, relPosix),
-      realRoot
-    );
+  for (const file of files) {
     lines.push(
-      `===== FILE: ${slug}/${relPosix} =====`,
-      rawText,
+      `===== FILE: ${slug}/${file.relPath} =====`,
+      file.content,
       "===== END FILE =====",
       ""
     );

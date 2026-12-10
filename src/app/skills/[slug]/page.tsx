@@ -9,13 +9,17 @@ import { PromptCopyCard } from "@/components/PromptCopyCard";
 import { RetroMiniMonitor } from "@/components/RetroMiniMonitor";
 import { SkillBezel } from "@/components/SkillBezel";
 import { SkillGlyph } from "@/components/SkillGlyph";
+import { SkillPromptViewer } from "@/components/SkillPromptViewer";
 import {
   SKILLS,
   getAdjacentSkills,
   getPairedSkills,
   getSkillBySlug,
 } from "@/data/skills";
-import { getSkillInstallPrompt } from "@/lib/installPrompts";
+import {
+  getSkillInstallPrompt,
+  getSkillPromptFiles,
+} from "@/lib/installPrompts";
 
 export function generateStaticParams() {
   return SKILLS.map((skill) => ({ slug: skill.slug }));
@@ -49,6 +53,7 @@ export default async function SkillDetailPage({
   }
 
   const claudeInstallPrompt = getSkillInstallPrompt(skill.slug);
+  const promptFiles = getSkillPromptFiles(skill.slug);
   const pairedSkills = getPairedSkills(skill);
   const { previous, next } = getAdjacentSkills(skill.slug);
 
@@ -105,6 +110,13 @@ export default async function SkillDetailPage({
               <span>Updated {skill.updatedAt}</span>
               <span aria-hidden="true">·</span>
               <CopyPageButton markdown={markdownExport} />
+              <span aria-hidden="true">·</span>
+              <a
+                href="#full-skill-prompt"
+                className="rounded-[3px] font-mono text-inherit no-underline transition-colors duration-150 hover:text-foreground-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:focus-visible:ring-[#41a4ff]"
+              >
+                Read prompt
+              </a>
             </div>
           </div>
 
@@ -187,6 +199,28 @@ export default async function SkillDetailPage({
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section aria-labelledby="full-skill-prompt" className="mt-14 lg:mt-20">
+              <h2
+                id="full-skill-prompt"
+                className="scroll-mt-28 text-[22px] leading-[33px] font-[575] tracking-tight text-foreground-100"
+              >
+                <a
+                  href="#full-skill-prompt"
+                  className="rounded-sm text-inherit no-underline outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:focus-visible:ring-[#41a4ff]"
+                >
+                  Full skill prompt
+                </a>
+              </h2>
+              <p className="mt-2 max-w-[600px] text-[16px] leading-[1.65] text-pretty text-gray-1100 dark:text-[#D6D5D1]">
+                {promptFiles.length > 1
+                  ? "Read the complete SKILL.md instructions directly below, or switch tabs to inspect the supporting reference checklists and local script bundled with this skill."
+                  : "Read the complete SKILL.md instructions directly below before pasting into Claude or installing from the terminal."}
+              </p>
+              <div className="mt-5">
+                <SkillPromptViewer slug={skill.slug} files={promptFiles} />
+              </div>
             </section>
 
             <nav
