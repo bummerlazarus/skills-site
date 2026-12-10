@@ -2,6 +2,15 @@
 
 All notable changes to the Catholic Creator Skills catalog, directory UI, and security architecture are recorded here.
 
+## 0.2.1 (2026-12-09)
+
+### Security
+- Pinned the terminal install command to `npx skills@1.9.0 add ...` so installs never pull an untested release of the `skills` package.
+- CI token is read-only (`permissions: contents: read`) and every GitHub Action is pinned to a full commit SHA.
+
+### Fixed
+- `skills/slopmonster/LICENSE` now carries Every's full MIT notice for the vendored `references/noslop-patterns.md`.
+
 ## 0.2.0 (2026-12-09)
 
 ### Added

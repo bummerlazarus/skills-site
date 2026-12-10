@@ -79,7 +79,7 @@ export interface HeroStreamPrompt {
 }
 
 export const GLOBAL_INSTALL_COMMAND =
-  "npx skills add bummerlazarus/skills-site";
+  "npx skills@1.9.0 add bummerlazarus/skills-site";
 
 export const SKILL_CATEGORIES: SkillCategory[] =
   catalogJson.categories as SkillCategory[];

@@ -17,7 +17,7 @@ Every skill published under `skills/` runs completely offline inside Claude Web,
 ### 4. Prompt-paste and external CLI trust boundary
 
 - The `Copy for Claude App` button copies plain-text skill installation instructions containing raw `SKILL.md` files for you to review or paste into your own Claude session or Project. Inspect any third-party additions in a diff before enabling file writes or code execution.
-- The terminal command `npx skills add bummerlazarus/skills-site` invokes the external npm `skills` package. If you prefer zero npm package resolution on your workstation, copy folders directly from `skills/<slug>/` into `~/.claude/skills/<slug>/` after cloning this repository.
+- The terminal command `npx skills@1.9.0 add bummerlazarus/skills-site` invokes the external npm `skills` package. If you prefer zero npm package resolution on your workstation, copy folders directly from `skills/<slug>/` into `~/.claude/skills/<slug>/` after cloning this repository.
 
 ## Reporting a security issue
 

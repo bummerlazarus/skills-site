@@ -336,7 +336,7 @@ export function getCatalogInstallPrompt(skillsRootOverride?: string): string {
   const lines: string[] = [
     `Install the Catholic Creator Skills starter bundle (${skillCount} zero-network Agent Skills by Edmund Mitchell, MIT License).`,
     SLOPMONSTER_APP_NOTE,
-    "Note on multi-file skills: for skills that ship optional references/ or local scripts/ (such as slopmonster), copy the single-skill prompt from that skill's page or run `npx skills add bummerlazarus/skills-site --skill <slug>` for all supporting files.",
+    "Note on multi-file skills: for skills that ship optional references/ or local scripts/ (such as slopmonster), copy the single-skill prompt from that skill's page or run `npx skills@1.9.0 add bummerlazarus/skills-site --skill <slug>` for all supporting files.",
     "",
     "How to install:",
     "1. In Claude Web or Claude Desktop (with Code execution and file creation enabled in Settings), create each <slug>/ folder below and package .zip archives for Settings, Skills, or use any /slash-command below directly inside this chat or Claude Project.",

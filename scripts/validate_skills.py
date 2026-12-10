@@ -699,7 +699,7 @@ def validate_structure(root: Path, require_count: int | None = None) -> list[str
                 f"skills/catalog.json:1: skill '{slug}' glyphId must equal '{slug}'"
             )
 
-        expected_cmd = f"npx skills add bummerlazarus/skills-site --skill {slug}"
+        expected_cmd = f"npx skills@1.9.0 add bummerlazarus/skills-site --skill {slug}"
         if entry.get("installCommand") != expected_cmd:
             errors.append(
                 f"skills/catalog.json:1: skill '{slug}' installCommand must equal '{expected_cmd}'"

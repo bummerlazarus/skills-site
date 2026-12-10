@@ -47,8 +47,8 @@ Note on `slopmonster`: Claude Web and Claude Desktop users do not need Python or
 Install the full 14-skill catalog or a single skill with the Agent Skills CLI:
 
 ```bash
-npx skills add bummerlazarus/skills-site
-npx skills add bummerlazarus/skills-site --skill source-packet-prep
+npx skills@1.9.0 add bummerlazarus/skills-site
+npx skills@1.9.0 add bummerlazarus/skills-site --skill source-packet-prep
 ```
 
 Or copy any `skills/<slug>/` folder directly into `~/.claude/skills/<slug>/`.
