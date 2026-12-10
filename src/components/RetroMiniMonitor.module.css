@@ -249,6 +249,25 @@
   filter: brightness(1.18) drop-shadow(0 0 8px rgba(98, 203, 255, 0.35));
 }
 
+.deviceWrapper[data-full-bleed="true"] .screenSlotContainer {
+  padding: 0;
+}
+
+.deviceWrapper[data-full-bleed="true"] .screenScanlines {
+  z-index: 3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.05) 0px,
+    rgb(255 255 255 / 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.deviceWrapper[data-full-bleed="true"] .blankScreenGlass::after {
+  z-index: 4;
+}
+
 /* RIGHT CONTROL STRIP */
 .controlStrip {
   position: relative;
@@ -258,6 +277,7 @@
   justify-content: space-between;
   padding: 15% 0 18%;
   height: 100%;
+  overflow: visible;
 }
 
 .rgbIndicators {
@@ -329,22 +349,31 @@
   }
 }
 
-.controlGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
 .tactileBtn {
   appearance: none;
   border: none;
+  background: transparent;
   padding: 0;
+  margin: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+
+.tactileCap {
+  display: block;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  cursor: pointer;
-  position: relative;
+  flex-shrink: 0;
   background: radial-gradient(circle at 38% 32%, #3d3d3c 0%, #262625 58%, #181817 100%);
   box-shadow:
     0 0 0 1.5px #141413,
@@ -352,14 +381,13 @@
     inset 0 1px 1px rgba(255, 255, 255, 0.16),
     inset 0 -1px 1.5px rgba(0, 0, 0, 0.6);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
-  outline: none;
 }
 
-.tactileBtn:hover {
+.tactileBtn:hover .tactileCap {
   background: radial-gradient(circle at 38% 32%, #464645 0%, #2b2b2a 60%, #1b1b1a 100%);
 }
 
-.tactileBtn:active {
+.tactileBtn:active .tactileCap {
   transform: translateY(1px) scale(0.95);
   box-shadow:
     0 0 0 1.5px #121211,
@@ -368,9 +396,21 @@
 }
 
 .tactileBtn:focus-visible {
-  box-shadow:
-    0 0 0 2px #93c5fd,
-    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 2px #93c5fd;
+}
+
+.deviceWrapper[data-full-bleed="true"] .controlStrip {
+  padding: 10% 0 8%;
+}
+
+.deviceWrapper[data-full-bleed="true"] .controlsLowerStack {
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.deviceWrapper[data-full-bleed="true"] .tactileBtn {
+  width: 54px;
+  height: 54px;
 }
 
 .bezelIcon {
@@ -379,6 +419,7 @@
   color: #d6d4cf;
   opacity: 0.92;
   pointer-events: none;
+  flex-shrink: 0;
 }
 
 /* 2. CONNECTING NECK / PEDESTAL STAND */
@@ -646,11 +687,11 @@
 }
 
 @media (max-width: 400px) {
-  .tactileBtn {
+  .deviceWrapper:not([data-full-bleed="true"]) .tactileCap {
     width: 13px;
     height: 13px;
   }
-  .bezelIcon {
+  .deviceWrapper:not([data-full-bleed="true"]) .bezelIcon {
     width: 9px;
     height: 9px;
   }

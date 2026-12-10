@@ -1,6 +1,7 @@
 import { AppShell } from "@/components/AppShell";
 import { CopyCommandBar } from "@/components/CopyCommandBar";
 import { HeroPromptStream } from "@/components/HeroPromptStream";
+import { RetroMiniMonitor } from "@/components/RetroMiniMonitor";
 import { SkillCard } from "@/components/SkillCard";
 import { WorkflowCard } from "@/components/WorkflowCard";
 import {
@@ -17,9 +18,23 @@ export default function HomePage() {
 
   return (
     <AppShell>
-      <div className="mx-auto w-full max-w-[1080px] px-4 pt-12 pb-16 sm:px-8 md:px-12 lg:pt-[76px]">
+      <div className="mx-auto w-full max-w-[1080px] overflow-x-clip px-4 pt-12 pb-16 sm:px-8 md:px-12 lg:pt-[76px]">
         <section className="relative isolate">
           <HeroPromptStream />
+
+          <div className="relative z-10 mb-6 h-[175px] w-[180px]">
+            <div className="h-[380px] w-[390px] origin-top-left scale-[0.461538]">
+              <RetroMiniMonitor defaultPowered defaultBrightness={2} fullBleedScreen>
+                <img
+                  src="/images/st-francis-dithered.png"
+                  alt="Dithered monochrome portrait of St. Francis displayed on the mini retro monitor"
+                  width={1379}
+                  height={1073}
+                  className="block h-full w-full object-cover object-[50%_25%] brightness-[1.18] contrast-[1.08]"
+                />
+              </RetroMiniMonitor>
+            </div>
+          </div>
 
           <p className="font-mono text-[13px] text-foreground-400">
             Last updated December 2026

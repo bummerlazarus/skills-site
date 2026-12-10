@@ -7,12 +7,14 @@ export function RetroMiniMonitor({
   defaultPowered = true,
   defaultBrightness = 2,
   showCable = false,
+  fullBleedScreen = false,
   className = "",
   children,
 }: {
   defaultPowered?: boolean;
   defaultBrightness?: 1 | 2 | 3;
   showCable?: boolean;
+  fullBleedScreen?: boolean;
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -40,6 +42,7 @@ export function RetroMiniMonitor({
         data-powered={powered ? "true" : "false"}
         data-brightness={String(brightness)}
         data-show-cable={showCable ? "true" : "false"}
+        data-full-bleed={fullBleedScreen ? "true" : "false"}
       >
         <svg
           className={styles.rearCable}
@@ -94,15 +97,15 @@ export function RetroMiniMonitor({
                 </div>
 
                 <div className={styles.controlsLowerStack}>
-                  <div className={styles.controlGroup}>
-                    <button
-                      type="button"
-                      className={styles.tactileBtn}
-                      data-monitor-btn="brightness"
-                      onClick={cycleBrightness}
-                      title="Cycle Backlight Brightness"
-                      aria-label={`Cycle Backlight Brightness (current level ${brightness})`}
-                    />
+                  <button
+                    type="button"
+                    className={styles.tactileBtn}
+                    data-monitor-btn="brightness"
+                    onClick={cycleBrightness}
+                    title="Cycle Backlight Brightness"
+                    aria-label={`Cycle Backlight Brightness (current level ${brightness})`}
+                  >
+                    <span className={styles.tactileCap} aria-hidden="true" />
                     <svg
                       className={styles.bezelIcon}
                       viewBox="0 0 24 24"
@@ -116,18 +119,18 @@ export function RetroMiniMonitor({
                       <circle cx="12" cy="12" r="4.2" />
                       <path d="M12 2.5v2.4M12 19.1v2.4M4.93 4.93l1.7 1.7M17.37 17.37l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.93 19.07l1.7-1.7M17.37 6.63l1.7-1.7" />
                     </svg>
-                  </div>
+                  </button>
 
-                  <div className={styles.controlGroup}>
-                    <button
-                      type="button"
-                      className={styles.tactileBtn}
-                      data-monitor-btn="power"
-                      aria-pressed={powered}
-                      onClick={togglePower}
-                      title="Toggle Monitor Power"
-                      aria-label="Toggle Monitor Power"
-                    />
+                  <button
+                    type="button"
+                    className={styles.tactileBtn}
+                    data-monitor-btn="power"
+                    aria-pressed={powered}
+                    onClick={togglePower}
+                    title="Toggle Monitor Power"
+                    aria-label="Toggle Monitor Power"
+                  >
+                    <span className={styles.tactileCap} aria-hidden="true" />
                     <svg
                       className={styles.bezelIcon}
                       viewBox="0 0 24 24"
@@ -141,7 +144,7 @@ export function RetroMiniMonitor({
                       <path d="M12 3v8" />
                       <path d="M17.66 6.34a8 8 0 1 1-11.32 0" />
                     </svg>
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>
