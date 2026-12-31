@@ -8,7 +8,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "validate": "python3 scripts/validate_skills.py --check-ui-parity --check-leaks --scope full",
-    "test": "python3 tests/test_deslop.py && python3 -m unittest discover -s tests -p \"test_*.py\" && node --experimental-strip-types --test tests/test_install_prompts.mjs",
+    "test": "python3 tests/test_deslop.py && python3 -m unittest discover -s tests -p \"test_*.py\" && node --experimental-strip-types --test tests/test_install_prompts.mjs tests/test_library_landing.mjs",
     "check": "pnpm validate && pnpm test && pnpm typecheck && pnpm build"
   },
   "dependencies": {
