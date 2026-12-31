@@ -2,6 +2,11 @@
 
 All notable changes to the Catholic Creator Skills catalog, directory UI, and security architecture are recorded here.
 
+## Unreleased
+
+### Added
+- Creator Library at `/library` with category filters, current-use markers, search and optional gift links. The homepage, navigation, site search and `/llms.txt` link to the library.
+
 ## 0.3.0 (2026-12-09)
 
 ### Added

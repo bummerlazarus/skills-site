@@ -16,6 +16,7 @@ Subsystems, active web routes, skill modules, and verification entry points for 
 | Route | Purpose | Production Status |
 |---|---|---|
 | `/` | Directory overview, stage groups, guided workflows, hero CLI and Claude App bundle install | Public static route |
+| `/library` | Creator Library with catalog skills, software, gear and websites. Edit external cards and offers in `src/data/resources.ts`. | Public static route |
 | `/skills/[slug]` | Per-skill interactive retro monitor, copyable CLI and Claude App prompts, before/after showcase, and examples | Public SSG route |
 | `/changelog` | Plain-language release notes for visitors (data in `src/data/changelog.ts`) | Public static route |
 | `/llms.txt` | Plain-text catalog summary for AI tools, generated from `skills/catalog.json` | Public static route |
