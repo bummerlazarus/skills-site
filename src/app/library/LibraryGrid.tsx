@@ -7,7 +7,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import { SkillBezel } from "@/components/SkillBezel";
-import { RESOURCES, type Resource } from "@/data/resources";
+import { RESOURCE_CATEGORIES, RESOURCES, type Resource } from "@/data/resources";
 import { SKILLS, type GlyphId } from "@/data/skills";
 
 const filters = {
@@ -18,10 +18,6 @@ const filters = {
   Websites: Globe,
 };
 type Filter = keyof typeof filters;
-
-const categories = {
-  Skill: "Skills", App: "Software", SaaS: "Software", Gear: "Video gear", Website: "Websites",
-} as const;
 
 type Entry = Resource | {
   id: GlyphId;
@@ -141,7 +137,7 @@ export function LibraryGrid() {
 
   const words = query.trim().toLowerCase().split(/\s+/);
   const results = entries.filter((item) => {
-    const category = categories[item.type];
+    const category = RESOURCE_CATEGORIES[item.type];
     if (tab !== "All" && tab !== category) return false;
     if (current && !item.current) return false;
     const text = [item.name, item.id, item.type, category, item.note, item.tag,

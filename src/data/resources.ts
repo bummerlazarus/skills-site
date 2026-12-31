@@ -17,6 +17,10 @@ export interface Resource {
   };
 }
 
+export const RESOURCE_CATEGORIES = {
+  Skill: "Skills", App: "Software", SaaS: "Software", Gear: "Video gear", Website: "Websites",
+} as const;
+
 export const RESOURCES: Resource[] = [
   {
     id: "monologue",

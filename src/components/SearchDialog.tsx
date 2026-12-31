@@ -1,9 +1,9 @@
 "use client";
 
 import { CornerDownLeft, Search } from "lucide-react";
-import { RESOURCES } from "@/data/resources";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { RESOURCE_CATEGORIES, RESOURCES } from "@/data/resources";
 import {
   SKILLS,
   SKILL_CATEGORIES,
@@ -60,8 +60,16 @@ const STATIC_ENTRIES: SearchEntry[] = [
     title: resource.name,
     snippet: resource.note,
     href: resource.url,
-    keywords: [resource.type, resource.tag, resource.aliases].join(" "),
+    keywords: [RESOURCE_CATEGORIES[resource.type], resource.type, resource.tag, resource.aliases].join(" "),
   })),
+  ...RESOURCES.flatMap(({ id, offer }) => offer ? [{
+    id: `offer-${id}`,
+    group: "Creator Library · External links",
+    title: offer.label,
+    snippet: offer.disclosure,
+    href: offer.url,
+    keywords: offer.kind,
+  }] : []),
 ];
 
 function HighlightedText({
