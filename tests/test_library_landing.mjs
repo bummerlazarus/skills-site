@@ -27,5 +27,5 @@ test("landing view shows the three featured resources and can expand", () => {
   assert.ok(JSON.stringify(skills).includes('"claim-outline"'));
   assert.ok(grid.includes("From voice note to video"));
   assert.ok(grid.includes("results.slice(0, 3)"));
-  assert.ok(grid.includes("setExpanded(true)"));
+  assert.match(grid, /function select\(next: Filter\) \{[^}]*setExpanded\(true\)/);
 });

@@ -139,6 +139,7 @@ export function LibraryGrid() {
 
   function select(next: Filter) {
     setTab(next);
+    setExpanded(true);
     setQuery("");
     if (next === "Skills" || next === "Websites") setCurrent(false);
   }
