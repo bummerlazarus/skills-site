@@ -28,6 +28,7 @@ export function GET() {
   lines.push(
     "## Optional",
     "",
+    `- [Creator Library](${SITE}/library): skills, software, video gear and websites`,
     `- [Changelog](${SITE}/changelog): what changed, newest first`,
     "- [Source on GitHub](https://github.com/bummerlazarus/skills-site): skill files, catalog, and license",
     "",

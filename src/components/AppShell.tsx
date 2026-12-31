@@ -36,6 +36,16 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               <span className="truncate text-inherit">Overview</span>
             </Link>
           </li>
+          <li>
+            <Link
+              href="/library"
+              aria-current={pathname === "/library" ? "page" : undefined}
+              onClick={onNavigate}
+              className={linkClass(pathname === "/library")}
+            >
+              Creator Library
+            </Link>
+          </li>
         </ul>
       </div>
 
@@ -131,7 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="relative -my-px flex h-[34px] cursor-pointer items-center gap-2 rounded-full bg-white/[0.68] pr-3 pl-3.5 text-sm text-gray-1100 shadow-sm backdrop-blur-[6px] transition-[color,box-shadow] before:absolute before:-inset-1.5 before:content-[''] hover:text-gray-1200 hover:shadow-md sm:min-w-52 dark:bg-gray-100/[0.68] outline-none focus-visible:ring-2 focus-visible:ring-[#0082fb] dark:focus-visible:ring-[#41a4ff]"
             >
               <Search className="size-3.5 shrink-0 text-gray-1000" strokeWidth={1.8} />
-              <span className="flex-1 text-left">Search</span>
+              <span className="flex-1 text-left max-[365px]:sr-only">Search</span>
               <kbd className="hidden font-mono text-[11px] text-gray-1000 sm:inline">
                 ⌘K
               </kbd>

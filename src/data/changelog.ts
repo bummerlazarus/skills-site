@@ -8,6 +8,15 @@ export interface ChangelogEntry {
 // Plain-language release notes for visitors. Developer detail lives in CHANGELOG.md.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "December 31, 2026",
+    isoDate: "2026-12-31",
+    title: "Creator Library",
+    items: [
+      "Browse software, video gear and websites alongside the skills. Select What I use now to see my current setup.",
+      "Find the library in the navigation or search for a tool by name.",
+    ],
+  },
+  {
     date: "December 9, 2026",
     isoDate: "2026-12-09",
     title: "Four new skills and readable prompts",

@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { CopyCommandBar } from "@/components/CopyCommandBar";
 import { HeroPromptStream } from "@/components/HeroPromptStream";
@@ -49,6 +51,13 @@ export default function HomePage() {
             podcasters, and educators. Paste straight into Claude Web or
             Desktop, or install from the terminal. Curated by Edmund Mitchell.
           </p>
+
+          <Link
+            href="/library"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-gray-500 bg-gray-200 px-3 text-sm font-medium hover:bg-gray-300"
+          >
+            Creator Library · Skills, software and gear <ArrowRight size={16} />
+          </Link>
 
           <CopyCommandBar
             command={GLOBAL_INSTALL_COMMAND}

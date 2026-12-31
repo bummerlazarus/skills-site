@@ -1,6 +1,7 @@
 "use client";
 
 import { CornerDownLeft, Search } from "lucide-react";
+import { RESOURCES } from "@/data/resources";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
@@ -27,6 +28,14 @@ const STATIC_ENTRIES: SearchEntry[] = [
     href: "/",
     keywords: "overview home catalog catholic creator skills edmund mitchell",
   },
+  {
+    id: "library",
+    group: "Overview",
+    title: "Creator Library",
+    snippet: "Explore skills, software, video gear and websites.",
+    href: "/library",
+    keywords: "saas recommendations current setup tools",
+  },
   ...SKILLS.flatMap((skill): SearchEntry[] => [
     {
       id: `skill-${skill.slug}`,
@@ -45,6 +54,14 @@ const STATIC_ENTRIES: SearchEntry[] = [
       keywords: skill.examplePrompts.join(" "),
     },
   ]),
+  ...RESOURCES.map((resource) => ({
+    id: `resource-${resource.id}`,
+    group: "Creator Library · External links",
+    title: resource.name,
+    snippet: resource.note,
+    href: resource.url,
+    keywords: [resource.type, resource.tag, resource.aliases].join(" "),
+  })),
 ];
 
 function HighlightedText({
@@ -138,7 +155,11 @@ export function SearchDialog({
 
   const selectEntry = (entry: SearchEntry) => {
     onClose();
-    router.push(entry.href);
+    if (entry.href.startsWith("https://")) {
+      window.open(entry.href, "_blank", "noopener,noreferrer");
+    } else {
+      router.push(entry.href);
+    }
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -217,7 +238,7 @@ export function SearchDialog({
         >
           {grouped.length === 0 ? (
             <p className="px-3 py-8 text-center text-sm text-gray-1000">
-              No matching skills or prompts for &ldquo;{query}&rdquo;.
+              No matching skills, prompts or resources for &ldquo;{query}&rdquo;.
             </p>
           ) : (
             grouped.map(([groupName, rows]) => (
