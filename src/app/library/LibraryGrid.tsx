@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  AppWindow, ArrowUpRight, Blocks, Camera, Gift, Globe, LayoutGrid,
+  AppWindow, ArrowRight, ArrowUpRight, Blocks, BookmarkPlus, Camera, Gift, Globe, LayoutGrid,
   Mic, Search, SlidersVertical, Video,
 } from "lucide-react";
 import Link from "next/link";
@@ -18,6 +18,8 @@ const filters = {
   Websites: Globe,
 };
 type Filter = keyof typeof filters;
+
+const SAVED_URL = "https://edmundmitchell.com/account/saved-resources";
 
 type Entry = Resource | {
   id: GlyphId;
@@ -49,7 +51,8 @@ const entries: Entry[] = [
   })),
 ];
 
-// Keep a mix of types in the first two rows. New items appear automatically.
+// The first three form the "From voice note to video" set on the landing view.
+// Keep a mix of types after them. New items appear automatically.
 const featured = ["monologue", "claim-outline", "canon", "vercel", "zernio", "rode"];
 const rank = (entry: Entry) => {
   const index = featured.indexOf(entry.id);
@@ -120,6 +123,10 @@ function ResourceCard({ entry }: { entry: Entry }) {
           <span className="text-[11px] text-foreground-300 sm:ml-auto">{offer.disclosure}</span>
         </a>
       )}
+      <a href={`${SAVED_URL}?item=${encodeURIComponent(entry.id)}`} aria-label={`Save ${entry.name}`}
+        className="mx-3 mb-3 flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-gray-400 text-[13px] font-medium hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-900 sm:mx-4 sm:mb-4 dark:hover:bg-gray-300">
+        <BookmarkPlus size={15} /> Save
+      </a>
     </article>
   );
 }
@@ -128,6 +135,7 @@ export function LibraryGrid() {
   const [tab, setTab] = useState<Filter>("All");
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   function select(next: Filter) {
     setTab(next);
@@ -144,6 +152,8 @@ export function LibraryGrid() {
       item.aliases, item.offer?.label, item.offer?.kind].join(" ").toLowerCase();
     return words.every((word) => text.includes(word));
   });
+  const compact = !expanded && tab === "All" && !current && !query.trim();
+  const shown = compact ? results.slice(0, 3) : results;
 
   return (
     <>
@@ -153,7 +163,7 @@ export function LibraryGrid() {
             const Icon = filters[name];
             return (
               <button key={name} type="button" aria-pressed={tab === name} onClick={() => select(name)}
-                className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-1.5 text-xs font-medium text-foreground-300 hover:bg-gray-300 aria-pressed:bg-gray-1200 aria-pressed:text-gray-100 sm:px-2.5 sm:text-sm">
+                className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-1 text-[11px] font-medium min-[365px]:px-1.5 min-[365px]:text-xs text-foreground-300 hover:bg-gray-300 aria-pressed:bg-gray-1200 aria-pressed:text-gray-100 sm:px-2.5 sm:text-sm">
                 <Icon size={15} className="hidden sm:block" /> {name}
               </button>
             );
@@ -166,14 +176,16 @@ export function LibraryGrid() {
             className="min-w-0 flex-1 outline-none placeholder:text-foreground-300 sm:text-sm" />
         </label>
       </div>
-      <div className="my-3 flex items-center justify-between text-[13px] text-foreground-300">
-        <span role="status">{results.length} {results.length === 1 ? "resource" : "resources"}</span>
+      <div className="my-3 flex items-center justify-between gap-2 text-[12px] min-[365px]:text-[13px] text-foreground-300">
+        <span role="status" className={compact ? "text-sm font-semibold text-foreground-100" : undefined}>
+          {compact ? "From voice note to video" : `${results.length} ${results.length === 1 ? "resource" : "resources"}`}
+        </span>
         <button type="button" role="switch" aria-checked={current}
           onClick={() => {
             if (!current && (tab === "Skills" || tab === "Websites")) setTab("All");
             setCurrent(!current);
           }}
-          className="flex min-h-10 cursor-pointer items-center gap-2">
+          className="flex min-h-10 shrink-0 cursor-pointer items-center gap-2">
           <span className={`flex h-5 w-8 items-center rounded-full p-[3px] ${current ? "justify-end bg-green-1000" : "bg-gray-900"}`}>
             <span className="size-3.5 rounded-full bg-white" />
           </span>
@@ -181,14 +193,21 @@ export function LibraryGrid() {
         </button>
       </div>
       <div className="grid grid-cols-1 gap-3 min-[365px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-        {results.map((item) => <ResourceCard key={item.id} entry={item} />)}
+        {shown.map((item) => <ResourceCard key={item.id} entry={item} />)}
       </div>
+      {compact && (
+        <button type="button" onClick={() => setExpanded(true)}
+          className="mx-auto mt-4 flex min-h-10 cursor-pointer items-center gap-2 rounded-[10px] border border-gray-500 px-4 text-[13px] font-medium hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-900 dark:hover:bg-gray-300">
+          Browse all {entries.length} resources <ArrowRight size={15} />
+        </button>
+      )}
       {results.length === 0 && (
         <div className="py-12 text-center">
           <p>No resources match these filters.</p>
           <button type="button" className="mt-2 cursor-pointer underline" onClick={() => {
             select("All");
             setCurrent(false);
+            setExpanded(true);
           }}>Show everything</button>
         </div>
       )}
